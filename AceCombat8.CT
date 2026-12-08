@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>2</ID>
+      <Description>"No description"</Description>
+      <VariableType>4 Bytes</VariableType>
+      <Address>114AD16EC</Address>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>3</ID>
+      <Description>"No description"</Description>
+      <VariableType>4 Bytes</VariableType>
+      <Address>114AD16F0</Address>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>1</ID>
+      <Description>"No description"</Description>
+      <VariableType>4 Bytes</VariableType>
+      <Address>C7972798</Address>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>0</ID>
+      <Description>"No description"</Description>
+      <VariableType>4 Bytes</VariableType>
+      <Address>333D0308</Address>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>4</ID>
+      <Description>"Auto Assemble script"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : AceCombat8.exe
+  Version: 
+  Date   : 2026-12-08
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+[ENABLE]
+
+aobscanmodule(INJECT,AceCombat8.exe,FF 4B 0C FF 4B 10) // should be unique
+alloc(newmem,$1000,INJECT)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //dec [rbx+0C]
+  dec [rbx+10]
+  jmp return
+
+INJECT:
+  jmp newmem
+  nop
+return:
+registersymbol(INJECT)
+
+[DISABLE]
+
+INJECT:
+  db FF 4B 0C FF 4B 10
+
+unregistersymbol(INJECT)
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: AceCombat8.exe+7F849BD
+
+AceCombat8.exe+7F84995: 41 3B C5                 - cmp eax,r13d
+AceCombat8.exe+7F84998: 7F 08                    - jg AceCombat8.exe+7F849A2
+AceCombat8.exe+7F8499A: F3 0F 10 05 76 15 34 05  - movss xmm0,[AceCombat8.exe+D2C5F18]
+AceCombat8.exe+7F849A2: 49 8B C4                 - mov rax,r12
+AceCombat8.exe+7F849A5: 48 C1 E0 07              - shl rax,07
+AceCombat8.exe+7F849A9: F3 0F 11 44 10 6C        - movss [rax+rdx+6C],xmm0
+AceCombat8.exe+7F849AF: 84 C9                    - test cl,cl
+AceCombat8.exe+7F849B1: 74 0A                    - je AceCombat8.exe+7F849BD
+AceCombat8.exe+7F849B3: 80 7D 7F 00              - cmp byte ptr [rbp+7F],00
+AceCombat8.exe+7F849B7: 0F 84 1E 01 00 00        - je AceCombat8.exe+7F84ADB
+// ---------- INJECTING HERE ----------
+AceCombat8.exe+7F849BD: FF 4B 0C                 - dec [rbx+0C]
+// ---------- DONE INJECTING  ----------
+AceCombat8.exe+7F849C0: FF 4B 10                 - dec [rbx+10]
+AceCombat8.exe+7F849C3: 48 8B 8E A0 00 00 00     - mov rcx,[rsi+000000A0]
+AceCombat8.exe+7F849CA: 48 8B 01                 - mov rax,[rcx]
+AceCombat8.exe+7F849CD: FF 90 E0 07 00 00        - call qword ptr [rax+000007E0]
+AceCombat8.exe+7F849D3: 84 C0                    - test al,al
+AceCombat8.exe+7F849D5: 0F 84 00 01 00 00        - je AceCombat8.exe+7F84ADB
+AceCombat8.exe+7F849DB: 33 C9                    - xor ecx,ecx
+AceCombat8.exe+7F849DD: 48 C7 45 DF 01 00 00 00  - mov qword ptr [rbp-21],00000001
+AceCombat8.exe+7F849E5: 48 89 4D D7              - mov [rbp-29],rcx
+AceCombat8.exe+7F849E9: 48 8D 05 88 9F C0 04     - lea rax,[AceCombat8.exe+CB8E978]
+}
+</AssemblerScript>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+</CheatTable>

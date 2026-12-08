@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="46">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>1</ID>
+      <Description>"item"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : SHf-Win64-Shipping.exe
+  Version: 
+  Date   : 2025-09-23
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"SHf-Win64-Shipping.exe"+4D4FB69)
+define(bytes,FF 4C 29 04 48 8B 87 80 02 00 00)
+
+[ENABLE]
+
+
+assert(address,bytes)
+alloc(newmem,$1000,"SHf-Win64-Shipping.exe"+4D4FB69)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //dec [rcx+rbp+04]
+  mov rax,[rdi+00000280]
+  jmp return
+
+address:
+  jmp newmem
+  nop 6
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // dec [rcx+rbp+04]
+  // mov rax,[rdi+00000280]
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: "SHf-Win64-Shipping.exe"+4D4FB69
+
+"SHf-Win64-Shipping.exe"+4D4FB48: 44 8B DA                 - mov r11d,edx
+"SHf-Win64-Shipping.exe"+4D4FB4B: 44 8B D1                 - mov r10d,ecx
+"SHf-Win64-Shipping.exe"+4D4FB4E: FF C2                    - inc edx
+"SHf-Win64-Shipping.exe"+4D4FB50: 49 83 C1 08              - add r9,08
+"SHf-Win64-Shipping.exe"+4D4FB54: 3B D3                    - cmp edx,ebx
+"SHf-Win64-Shipping.exe"+4D4FB56: 7C D8                    - jl "SHf-Win64-Shipping.exe"+4D4FB30
+"SHf-Win64-Shipping.exe"+4D4FB58: 41 83 FB FF              - cmp r11d,-01
+"SHf-Win64-Shipping.exe"+4D4FB5C: 74 24                    - je "SHf-Win64-Shipping.exe"+4D4FB82
+"SHf-Win64-Shipping.exe"+4D4FB5E: 49 63 C3                 - movsxd  rax,r11d
+"SHf-Win64-Shipping.exe"+4D4FB61: 48 8D 0C C5 00 00 00 00  - lea rcx,[rax*8+00000000]
+// ---------- INJECTING HERE ----------
+"SHf-Win64-Shipping.exe"+4D4FB69: FF 4C 29 04              - dec [rcx+rbp+04]
+// ---------- DONE INJECTING  ----------
+"SHf-Win64-Shipping.exe"+4D4FB6D: 48 8B 87 80 02 00 00     - mov rax,[rdi+00000280]
+"SHf-Win64-Shipping.exe"+4D4FB74: 83 7C 01 04 00           - cmp dword ptr [rcx+rax+04],00
+"SHf-Win64-Shipping.exe"+4D4FB79: 7F 07                    - jg "SHf-Win64-Shipping.exe"+4D4FB82
+"SHf-Win64-Shipping.exe"+4D4FB7B: C7 04 01 FF FF FF FF     - mov [rcx+rax],FFFFFFFF
+"SHf-Win64-Shipping.exe"+4D4FB82: 48 8B 6C 24 38           - mov rbp,[rsp+38]
+"SHf-Win64-Shipping.exe"+4D4FB87: 48 8B 16                 - mov rdx,[rsi]
+"SHf-Win64-Shipping.exe"+4D4FB8A: 48 8D 8F 70 02 00 00     - lea rcx,[rdi+00000270]
+"SHf-Win64-Shipping.exe"+4D4FB91: E8 6A 72 55 FE           - call "SHf-Win64-Shipping.exe"+32A6E00
+"SHf-Win64-Shipping.exe"+4D4FB96: 48 8B 5C 24 30           - mov rbx,[rsp+30]
+"SHf-Win64-Shipping.exe"+4D4FB9B: 48 8B 74 24 40           - mov rsi,[rsp+40]
+}
+</AssemblerScript>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+</CheatTable>

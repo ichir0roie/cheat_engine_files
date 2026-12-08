@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="46">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>3</ID>
+      <Description>"Auto Assemble script"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : BH6.exe
+  Version: 
+  Date   : 2026-02-11
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"BH6.exe"+97A387)
+define(bytes,66 29 54 41 0A)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //sub [ecx+eax*2+0A],dx
+  add [ecx+eax*2+0A],dx
+  jmp return
+
+address:
+  jmp newmem
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // sub [ecx+eax*2+0A],dx
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: BH6.exe+97A387
+
+BH6.exe+97A35F: 72 02                 - jb BH6.exe+97A363
+BH6.exe+97A361: 33 C0                 - xor eax,eax
+BH6.exe+97A363: 0F B7 51 06           - movzx edx,word ptr [ecx+06]
+BH6.exe+97A367: 81 C2 FD FE FF FF     - add edx,FFFFFEFD
+BH6.exe+97A36D: 83 FA 14              - cmp edx,14
+BH6.exe+97A370: 77 0E                 - ja BH6.exe+97A380
+BH6.exe+97A372: 0F B6 92 A8 A3 D7 00  - movzx edx,byte ptr [edx+BH6.exe+97A3A8]
+BH6.exe+97A379: FF 24 95 A0 A3 D7 00  - jmp dword ptr [edx*4+BH6.exe+97A3A0]
+BH6.exe+97A380: 33 C0                 - xor eax,eax
+BH6.exe+97A382: 66 8B 54 24 04        - mov dx,[esp+04]
+// ---------- INJECTING HERE ----------
+BH6.exe+97A387: 66 29 54 41 0A        - sub [ecx+eax*2+0A],dx
+// ---------- DONE INJECTING  ----------
+BH6.exe+97A38C: 79 07                 - jns BH6.exe+97A395
+BH6.exe+97A38E: 33 D2                 - xor edx,edx
+BH6.exe+97A390: 66 89 54 41 0A        - mov [ecx+eax*2+0A],dx
+BH6.exe+97A395: 0F BF 44 41 0A        - movsx eax,word ptr [ecx+eax*2+0A]
+BH6.exe+97A39A: C2 08 00              - ret 0008
+BH6.exe+97A39D: 8D 49 00              - lea ecx,[ecx+00]
+BH6.exe+97A3A0: 82 A3 D7 00 80 A3 D7  - and byte ptr [ebx-5C7FFF29],-29
+BH6.exe+97A3A7: 00 00                 - add [eax],al
+BH6.exe+97A3A9: 01 01                 - add [ecx],eax
+BH6.exe+97A3AB: 01 01                 - add [ecx],eax
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>6</ID>
+      <Description>"Auto Assemble script"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : BH6.exe
+  Version: 
+  Date   : 2026-02-11
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"BH6.exe"+5F23DC)
+define(bytes,29 8E 88 05 00 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //sub [esi+00000588],ecx
+  add [esi+00000588],ecx
+  jmp return
+
+address:
+  jmp newmem
+  nop
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // sub [esi+00000588],ecx
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: BH6.exe+5F23DC
+
+BH6.exe+5F23AB: 8B CE                 - mov ecx,esi
+BH6.exe+5F23AD: E8 EE ED F7 FF        - call BH6.exe+5711A0
+BH6.exe+5F23B2: 84 C0                 - test al,al
+BH6.exe+5F23B4: 0F 84 A9 04 00 00     - je BH6.exe+5F2863
+BH6.exe+5F23BA: 83 BE 98 05 00 00 00  - cmp dword ptr [esi+00000598],00
+BH6.exe+5F23C1: 0F 85 C2 00 00 00     - jne BH6.exe+5F2489
+BH6.exe+5F23C7: 8B 86 B0 02 00 00     - mov eax,[esi+000002B0]
+BH6.exe+5F23CD: 8B 96 28 02 00 00     - mov edx,[esi+00000228]
+BH6.exe+5F23D3: 03 C0                 - add eax,eax
+BH6.exe+5F23D5: 8B 8C C6 C4 02 00 00  - mov ecx,[esi+eax*8+000002C4]
+// ---------- INJECTING HERE ----------
+BH6.exe+5F23DC: 29 8E 88 05 00 00     - sub [esi+00000588],ecx
+// ---------- DONE INJECTING  ----------
+BH6.exe+5F23E2: 8B 0D 9C 44 7C 01     - mov ecx,[BH6.exe+13C449C]
+BH6.exe+5F23E8: 8D BC C6 BC 02 00 00  - lea edi,[esi+eax*8+000002BC]
+BH6.exe+5F23EF: 52                    - push edx
+BH6.exe+5F23F0: E8 EB EA B6 FF        - call BH6.exe+160EE0
+BH6.exe+5F23F5: 8B 86 88 05 00 00     - mov eax,[esi+00000588]
+BH6.exe+5F23FB: 8B 0D 9C 44 7C 01     - mov ecx,[BH6.exe+13C449C]
+BH6.exe+5F2401: 50                    - push eax
+BH6.exe+5F2402: E8 59 C4 FF FF        - call BH6.exe+5EE860
+BH6.exe+5F2407: 0F B6 0F              - movzx ecx,byte ptr [edi]
+BH6.exe+5F240A: 6A 03                 - push 03
+}
+</AssemblerScript>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+  <Comments>Info about this table:
+</Comments>
+</CheatTable>

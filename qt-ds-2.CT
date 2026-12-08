@@ -1,0 +1,1324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="46">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>130605</ID>
+      <Description>"Player"</Description>
+      <Options moHideChildren="1"/>
+      <LastState/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : ds.exe
+  Version: 
+  Date   : 2022-04-01
+  Author : 19712
+
+  This script does blah blah blah
+}
+
+[ENABLE]
+
+aobscanmodule(INJECT,ds.exe,C5 FA 10 81 C0 00 00 00 * * * * C3) // should be unique
+alloc(newmem,$1000,INJECT)
+alloc(pb,8,ds.exe)
+registersymbol(pb)
+label(code)
+label(return)
+
+newmem:
+
+code:
+mov [pb],rcx
+  vmovss xmm0,[rcx+000000C0]
+  jmp return
+
+pb:
+dq 0
+
+INJECT:
+  jmp newmem
+  nop 3
+return:
+registersymbol(INJECT)
+
+[DISABLE]
+
+INJECT:
+  db C5 FA 10 81 C0 00 00 00
+unregistersymbol(pb)
+unregistersymbol(INJECT)
+dealloc(newmem)
+dealloc(pb)
+{
+// ORIGINAL CODE - INJECTION POINT: ds.exe+270C5D2
+
+ds.exe+270C5BA: CC                       - int 3 
+ds.exe+270C5BB: CC                       - int 3 
+ds.exe+270C5BC: CC                       - int 3 
+ds.exe+270C5BD: CC                       - int 3 
+ds.exe+270C5BE: CC                       - int 3 
+ds.exe+270C5BF: CC                       - int 3 
+ds.exe+270C5C0: C5 FA 10 89 C4 00 00 00  - vmovss xmm1,[rcx+000000C4]
+ds.exe+270C5C8: C5 F8 57 C0              - vxorps xmm0,xmm0,xmm0
+ds.exe+270C5CC: C5 F8 2F C1              - vcomiss xmm0,xmm1
+ds.exe+270C5D0: 73 0C                    - jae ds.exe+270C5DE
+// ---------- INJECTING HERE ----------
+ds.exe+270C5D2: C5 FA 10 81 C0 00 00 00  - vmovss xmm0,[rcx+000000C0]
+// ---------- DONE INJECTING  ----------
+ds.exe+270C5DA: C5 FA 5E C1              - vdivss xmm0,xmm0,xmm1
+ds.exe+270C5DE: C3                       - ret 
+ds.exe+270C5DF: CC                       - int 3 
+ds.exe+270C5E0: CC                       - int 3 
+ds.exe+270C5E1: CC                       - int 3 
+ds.exe+270C5E2: CC                       - int 3 
+ds.exe+270C5E3: CC                       - int 3 
+ds.exe+270C5E4: CC                       - int 3 
+ds.exe+270C5E5: CC                       - int 3 
+ds.exe+270C5E6: CC                       - int 3 
+}
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>130606</ID>
+          <Description>"Current BP"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>Float</VariableType>
+          <Address>[pb]+C0</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>130609</ID>
+          <Description>"Max BP"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>Float</VariableType>
+          <Address>[pb]+c4</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>130607</ID>
+          <Description>"Current Stamina"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>Float</VariableType>
+          <Address>[pb]+140</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>130608</ID>
+          <Description>"Max Stamina"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>Float</VariableType>
+          <Address>[pb]+110</Address>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>130614</ID>
+      <Description>"Infin Baby Happiness &amp; Boot Durability"</Description>
+      <LastState/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : ds.exe
+  Version: 
+  Date   : 2022-04-01
+  Author : 19712
+
+  This script does blah blah blah
+}
+
+[ENABLE]
+
+aobscanmodule(INJECT,ds.exe,C5 FA 11 61 04) // should be unique
+alloc(newmem,$1000,INJECT)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  vmovss [rcx+04],xmm0
+  jmp return
+
+INJECT:
+  jmp newmem
+return:
+registersymbol(INJECT)
+
+[DISABLE]
+
+INJECT:
+  db C5 FA 11 61 04
+
+unregistersymbol(INJECT)
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: ds.exe+306BF4F
+
+ds.exe+306BF20: C5 FA 10 15 2C E0 B0 00  - vmovss xmm2,[ds.exe+3B79F54]
+ds.exe+306BF28: C7 41 14 00 00 80 3F     - mov [rcx+14],3F800000
+ds.exe+306BF2F: C5 FA 10 79 18           - vmovss xmm7,[rcx+18]
+ds.exe+306BF34: C5 FA 10 41 08           - vmovss xmm0,[rcx+08]
+ds.exe+306BF39: C5 FA 5E CA              - vdivss xmm1,xmm0,xmm2
+ds.exe+306BF3D: C5 F2 59 D3              - vmulss xmm2,xmm1,xmm3
+ds.exe+306BF41: C5 EA 59 DF              - vmulss xmm3,xmm2,xmm7
+ds.exe+306BF45: 32 C0                    - xor al,al
+ds.exe+306BF47: C5 F8 2F FE              - vcomiss xmm7,xmm6
+ds.exe+306BF4B: C5 E2 58 E5              - vaddss xmm4,xmm3,xmm5
+// ---------- INJECTING HERE ----------
+ds.exe+306BF4F: C5 FA 11 61 04           - vmovss [rcx+04],xmm4
+// ---------- DONE INJECTING  ----------
+ds.exe+306BF54: 76 0A                    - jna ds.exe+306BF60
+ds.exe+306BF56: C5 F8 2F 61 0C           - vcomiss xmm4,[rcx+0C]
+ds.exe+306BF5B: 0F 97 C0                 - seta al
+ds.exe+306BF5E: EB 1A                    - jmp ds.exe+306BF7A
+ds.exe+306BF60: C5 F8 2F F7              - vcomiss xmm6,xmm7
+ds.exe+306BF64: 76 14                    - jna ds.exe+306BF7A
+ds.exe+306BF66: C5 FA 10 41 0C           - vmovss xmm0,[rcx+0C]
+ds.exe+306BF6B: C5 F8 2F C4              - vcomiss xmm0,xmm4
+ds.exe+306BF6F: 0F B6 C0                 - movzx eax,al
+ds.exe+306BF72: BA 01 00 00 00           - mov edx,00000001
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>130634</ID>
+      <Description>"Infinite Boot Durability"</Description>
+      <LastState/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : ds.exe
+  Version: 
+  Date   : 2022-04-02
+  Author : 19712
+
+  This script does blah blah blah
+}
+
+[ENABLE]
+
+aobscanmodule(INJECT,ds.exe,C5 FA 11 5E 0C) // should be unique
+alloc(newmem,$1000,INJECT)
+
+label(code)
+label(return)
+label(infb)
+
+newmem:
+
+code:
+movss xmm3,[infb]
+  vmovss [rsi+0C],xmm3
+  jmp return
+
+infb:
+dq (float)1000.00
+
+INJECT:
+  jmp newmem
+return:
+registersymbol(INJECT)
+
+[DISABLE]
+
+INJECT:
+  db C5 FA 11 5E 0C
+
+unregistersymbol(INJECT)
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: ds.exe+274FACE
+
+ds.exe+274FAA1: 74 08                    - je ds.exe+274FAAB
+ds.exe+274FAA3: C5 FA 10 35 A9 A4 42 01  - vmovss xmm6,[ds.exe+3B79F54]
+ds.exe+274FAAB: C5 FA 10 5E 0C           - vmovss xmm3,[rsi+0C]
+ds.exe+274FAB0: C5 F8 2F DF              - vcomiss xmm3,xmm7
+ds.exe+274FAB4: C5 FA 10 56 1C           - vmovss xmm2,[rsi+1C]
+ds.exe+274FAB9: C5 7A 10 4C 24 34        - vmovss xmm9,[rsp+34]
+ds.exe+274FABF: C5 6A 58 C3              - vaddss xmm8,xmm2,xmm3
+ds.exe+274FAC3: 76 10                    - jna ds.exe+274FAD5
+ds.exe+274FAC5: C4 C1 62 5C C1           - vsubss xmm0,xmm3,xmm9
+ds.exe+274FACA: C5 FA 5F DE              - vmaxss xmm3,xmm0,xmm6
+// ---------- INJECTING HERE ----------
+ds.exe+274FACE: C5 FA 11 5E 0C           - vmovss [rsi+0C],xmm3
+// ---------- DONE INJECTING  ----------
+ds.exe+274FAD3: EB 2F                    - jmp ds.exe+274FB04
+ds.exe+274FAD5: C5 F8 2F D7              - vcomiss xmm2,xmm7
+ds.exe+274FAD9: 76 10                    - jna ds.exe+274FAEB
+ds.exe+274FADB: C4 C1 6A 5C C1           - vsubss xmm0,xmm2,xmm9
+ds.exe+274FAE0: C5 FA 5F D6              - vmaxss xmm2,xmm0,xmm6
+ds.exe+274FAE4: C5 FA 11 56 1C           - vmovss [rsi+1C],xmm2
+ds.exe+274FAE9: EB 19                    - jmp ds.exe+274FB04
+ds.exe+274FAEB: C5 FA 10 46 24           - vmovss xmm0,[rsi+24]
+ds.exe+274FAF0: C5 F8 2F C7              - vcomiss xmm0,xmm7
+ds.exe+274FAF4: 76 0E                    - jna ds.exe+274FB04
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>130657</ID>
+      <Description>"Always Light Weight"</Description>
+      <LastState/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : ds.exe
+  Version: 
+  Date   : 2022-04-03
+  Author : 19712
+
+  This script does blah blah blah
+}
+
+[ENABLE]
+
+aobscanmodule(INJECT,ds.exe,C5 7A 11 4E 14) // should be unique
+alloc(newmem,$1000,INJECT)
+
+label(code)
+label(return)
+label(test)
+
+newmem:
+
+code:
+vmovss xmm9,[test]
+  vmovss [rsi+14],xmm9
+  jmp return
+
+
+test:
+dq (float)0.00
+INJECT:
+  jmp newmem
+return:
+registersymbol(INJECT)
+
+[DISABLE]
+
+INJECT:
+  db C5 7A 11 4E 14
+
+unregistersymbol(INJECT)
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: ds.exe+2C99431
+
+ds.exe+2C993F9: C4 C1 7A 11 7D 38        - vmovss [r13+38],xmm7
+ds.exe+2C993FF: C5 32 58 CF              - vaddss xmm9,xmm9,xmm7
+ds.exe+2C99403: 4C 3B E3                 - cmp r12,rbx
+ds.exe+2C99406: 0F 85 74 FF FF FF        - jne ds.exe+2C99380
+ds.exe+2C9940C: 48 8B 5C 24 20           - mov rbx,[rsp+20]
+ds.exe+2C99411: 48 8B 74 24 28           - mov rsi,[rsp+28]
+ds.exe+2C99416: 8B AC 24 C8 00 00 00     - mov ebp,[rsp+000000C8]
+ds.exe+2C9941D: 4C 8B B4 24 D0 00 00 00  - mov r14,[rsp+000000D0]
+ds.exe+2C99425: 4C 8B BC 24 C0 00 00 00  - mov r15,[rsp+000000C0]
+ds.exe+2C9942D: 48 8B 46 28              - mov rax,[rsi+28]
+// ---------- INJECTING HERE ----------
+ds.exe+2C99431: C5 7A 11 4E 14           - vmovss [rsi+14],xmm9
+// ---------- DONE INJECTING  ----------
+ds.exe+2C99436: C5 B2 58 40 0C           - vaddss xmm0,xmm9,[rax+0C]
+ds.exe+2C9943B: C5 FA 11 40 0C           - vmovss [rax+0C],xmm0
+ds.exe+2C99440: 48 85 DB                 - test rbx,rbx
+ds.exe+2C99443: 74 09                    - je ds.exe+2C9944E
+ds.exe+2C99445: 48 8B CB                 - mov rcx,rbx
+ds.exe+2C99448: FF 15 12 31 E9 00        - call qword ptr [ds.exe+3B2C560]
+ds.exe+2C9944E: FF C5                    - inc ebp
+ds.exe+2C99450: 49 83 C6 08              - add r14,08
+ds.exe+2C99454: 89 AC 24 C8 00 00 00     - mov [rsp+000000C8],ebp
+ds.exe+2C9945B: 4C 89 B4 24 D0 00 00 00  - mov [rsp+000000D0],r14
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>113</ID>
+      <Description>"Prevent Backpack Luggage Damage"</Description>
+      <LastState/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : ds.exe
+  Version: 
+  Date   : 2020-09-25
+  Author : 19712
+
+  This script does blah blah blah
+}
+
+[ENABLE]
+
+aobscanmodule(INJECT,ds.exe,C5 FA 10 5A 34) // should be unique
+alloc(newmem,$1000,"ds.exe"+29707FB)
+
+label(code)
+label(return)
+label(maxdur)
+newmem:
+
+code:
+  movss xmm10,[maxdur]
+  movss [rdx+34],xmm10
+  vmovss xmm3,[rdx+34]
+  jmp return
+
+maxdur:
+dq (float)9999
+
+INJECT:
+  jmp newmem
+return:
+registersymbol(INJECT)
+
+[DISABLE]
+
+INJECT:
+  db C5 FA 10 5A 34
+
+unregistersymbol(INJECT)
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: "ds.exe"+29707FB
+
+"ds.exe"+29707D0: 49 8B 03                 -  mov rax,[r11]
+"ds.exe"+29707D3: 4C 8B 40 18              -  mov r8,[rax+18]
+"ds.exe"+29707D7: 48 63 40 10              -  movsxd  rax,dword ptr [rax+10]
+"ds.exe"+29707DB: 4D 8D 0C C0              -  lea r9,[r8+rax*8]
+"ds.exe"+29707DF: 4D 3B C1                 -  cmp r8,r9
+"ds.exe"+29707E2: 0F 84 AA 00 00 00        -  je ds.exe+2970892
+"ds.exe"+29707E8: 0F 1F 84 00 00 00 00 00  -  nop dword ptr [rax+rax+00000000]
+"ds.exe"+29707F0: 49 8B 10                 -  mov rdx,[r8]
+"ds.exe"+29707F3: C5 E8 57 D2              -  vxorps xmm2,xmm2,xmm2
+"ds.exe"+29707F7: 48 8B 42 28              -  mov rax,[rdx+28]
+// ---------- INJECTING HERE ----------
+"ds.exe"+29707FB: C5 FA 10 5A 34           -  vmovss xmm3,[rdx+34]
+// ---------- DONE INJECTING  ----------
+"ds.exe"+2970800: C5 E2 58 03              -  vaddss xmm0,xmm3,[rbx]
+"ds.exe"+2970804: 8B 48 54                 -  mov ecx,[rax+54]
+"ds.exe"+2970807: C4 E1 EA 2A D1           -  vcvtsi2ss xmm2,rdx,rcx
+"ds.exe"+297080C: C5 F8 2F D4              -  vcomiss xmm2,xmm0,xmm4
+"ds.exe"+2970810: C5 FA 11 03              -  vmovss [rbx],xmm0
+"ds.exe"+2970814: C4 C1 6A 58 4D 00        -  vaddss xmm1,xmm2,[r13+00]
+"ds.exe"+297081A: C4 C1 7A 11 4D 00        -  vmovss [r13+00],xmm1
+"ds.exe"+2970820: 76 12                    -  jna ds.exe+2970834
+"ds.exe"+2970822: C4 C1 7A 10 02           -  vmovss xmm0,[r10]
+"ds.exe"+2970827: C5 E2 5E CA              -  vdivss xmm1,xmm3,xmm2
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>114</ID>
+      <Description>"Prevent Backpack Luggage Container Damage"</Description>
+      <LastState/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : ds.exe
+  Version: 
+  Date   : 2020-09-25
+  Author : 19712
+
+  This script does blah blah blah
+}
+
+[ENABLE]
+
+aobscanmodule(INJECT,ds.exe,C5 FA 10 42 30 C4 C1) // should be unique
+alloc(newmem,$1000,"ds.exe"+2970834)
+
+label(code)
+label(return)
+label(maxcondur)
+newmem:
+
+code:
+  movss xmm7,[maxcondur]
+  movss [rbx+30],xmm7
+  vmovss xmm0,[rdx+30]
+  jmp return
+maxcondur:
+dq (float)999
+INJECT:
+  jmp newmem
+return:
+registersymbol(INJECT)
+
+[DISABLE]
+
+INJECT:
+  db C5 FA 10 42 30
+
+unregistersymbol(INJECT)
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: "ds.exe"+2970834
+
+"ds.exe"+2970807: C4 E1 EA 2A D1           -  vcvtsi2ss xmm2,rdx,rcx
+"ds.exe"+297080C: C5 F8 2F D4              -  vcomiss xmm2,xmm0,xmm4
+"ds.exe"+2970810: C5 FA 11 03              -  vmovss [rbx],xmm0
+"ds.exe"+2970814: C4 C1 6A 58 4D 00        -  vaddss xmm1,xmm2,[r13+00]
+"ds.exe"+297081A: C4 C1 7A 11 4D 00        -  vmovss [r13+00],xmm1
+"ds.exe"+2970820: 76 12                    -  jna ds.exe+2970834
+"ds.exe"+2970822: C4 C1 7A 10 02           -  vmovss xmm0,[r10]
+"ds.exe"+2970827: C5 E2 5E CA              -  vdivss xmm1,xmm3,xmm2
+"ds.exe"+297082B: C5 FA 5D C9              -  vminss xmm1,xmm0,xmm1
+"ds.exe"+297082F: C4 C1 7A 11 0A           -  vmovss [r10],xmm1
+// ---------- INJECTING HERE ----------
+"ds.exe"+2970834: C5 FA 10 42 30           -  vmovss xmm0,[rdx+30]
+// ---------- DONE INJECTING  ----------
+"ds.exe"+2970839: C4 C1 7A 58 0E           -  vaddss xmm1,xmm0,[r14]
+"ds.exe"+297083E: C4 C1 7A 11 0E           -  vmovss [r14],xmm1
+"ds.exe"+2970843: 48 8B 42 28              -  mov rax,[rdx+28]
+"ds.exe"+2970847: C5 F8 57 C0              -  vxorps xmm0,xmm0,xmm0
+"ds.exe"+297084B: 8B 48 58                 -  mov ecx,[rax+58]
+"ds.exe"+297084E: C4 E1 FA 2A C1           -  vcvtsi2ss xmm0,rax,rcx
+"ds.exe"+2970853: C4 C1 7A 58 0F           -  vaddss xmm1,xmm0,[r15]
+"ds.exe"+2970858: C4 C1 7A 11 0F           -  vmovss [r15],xmm1
+"ds.exe"+297085D: 80 7A 20 05              -  cmp byte ptr [rdx+20],05
+"ds.exe"+2970861: 75 05                    -  jne ds.exe+2970868
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>130664</ID>
+      <Description>"Materials"</Description>
+      <Options moHideChildren="1"/>
+      <LastState/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : ds.exe
+  Version: 
+  Date   : 2022-04-03
+  Author : 19712
+
+  This script does blah blah blah
+}
+
+[ENABLE]
+
+aobscanmodule(INJECT,ds.exe,48 8B 44 1A 30) // should be unique
+alloc(newmem,$1000,INJECT)
+alloc(mats,8,ds.exe)
+registersymbol(mats)
+label(code)
+label(return)
+
+newmem:
+
+code:
+
+push rsi
+mov rsi,rdx
+add rsi,rbx
+add rsi,30
+sub rsi,28
+mov [mats],rsi
+pop rsi
+
+  mov rax,[rdx+rbx+30]
+  jmp return
+mats:
+dq 0
+
+INJECT:
+  jmp newmem
+return:
+registersymbol(INJECT)
+
+[DISABLE]
+
+INJECT:
+  db 48 8B 44 1A 30
+
+unregistersymbol(mats)
+unregistersymbol(INJECT)
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: ds.exe+3435C30
+
+ds.exe+3435C10: 48 8B D1              - mov rdx,rcx
+ds.exe+3435C13: 41 0F 4C F8           - cmovl edi,r8d
+ds.exe+3435C17: 2C 03                 - sub al,03
+ds.exe+3435C19: 3C 01                 - cmp al,01
+ds.exe+3435C1B: 76 2C                 - jna ds.exe+3435C49
+ds.exe+3435C1D: 48 63 CF              - movsxd  rcx,edi
+ds.exe+3435C20: 85 FF                 - test edi,edi
+ds.exe+3435C22: 0F 8E 19 01 00 00     - jng ds.exe+3435D41
+ds.exe+3435C28: 48 2B D3              - sub rdx,rbx
+ds.exe+3435C2B: 0F 1F 44 00 00        - nop dword ptr [rax+rax+00]
+// ---------- INJECTING HERE ----------
+ds.exe+3435C30: 48 8B 44 1A 30        - mov rax,[rdx+rbx+30]
+// ---------- DONE INJECTING  ----------
+ds.exe+3435C35: 48 89 03              - mov [rbx],rax
+ds.exe+3435C38: 48 8D 5B 08           - lea rbx,[rbx+08]
+ds.exe+3435C3C: 48 83 E9 01           - sub rcx,01
+ds.exe+3435C40: 75 EE                 - jne ds.exe+3435C30
+ds.exe+3435C42: 8B C7                 - mov eax,edi
+ds.exe+3435C44: E9 FA 00 00 00        - jmp ds.exe+3435D43
+ds.exe+3435C49: 8B 91 90 00 00 00     - mov edx,[rcx+00000090]
+ds.exe+3435C4F: 48 8B 0D 6A 19 55 04  - mov rcx,[ds.exe+79875C0]
+ds.exe+3435C56: 48 63 F7              - movsxd  rsi,edi
+ds.exe+3435C59: E8 42 CF 81 FF        - call ds.exe+2C52BA0
+}
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>130667</ID>
+          <Description>"Chiral Crystals"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>4 Bytes</VariableType>
+          <Address>[mats]</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>130673</ID>
+          <Description>"Resins"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>4 Bytes</VariableType>
+          <Address>[mats]+8</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>130677</ID>
+          <Description>"Metals"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>4 Bytes</VariableType>
+          <Address>[mats]+10</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>130676</ID>
+          <Description>"Not Sure Yet"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>4 Bytes</VariableType>
+          <Address>[mats]+18</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>130675</ID>
+          <Description>"Not Sure Yet"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>4 Bytes</VariableType>
+          <Address>[mats]20</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>130674</ID>
+          <Description>"Not Sure Yet"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>4 Bytes</VariableType>
+          <Address>[mats]28</Address>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>132950</ID>
+      <Description>"Vehicle"</Description>
+      <Options moHideChildren="1" moDeactivateChildrenAsWell="1"/>
+      <LastState/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : ds.exe
+  Version: 
+  Date   : 2022-04-06
+  Author : 19712
+
+  This script does blah blah blah
+}
+
+[ENABLE]
+
+aobscanmodule(INJECT,ds.exe,C5 FA 11 47 78 * * * * D0) // should be unique
+alloc(newmem,$1000,INJECT)
+alloc(vehs,8,ds.exe)
+label(code)
+label(return)
+registersymbol(vehs)
+newmem:
+
+code:
+mov [vehs],rdi
+  vmovss [rdi+78],xmm0
+  jmp return
+
+vehs:
+dq 00
+
+INJECT:
+  jmp newmem
+return:
+registersymbol(INJECT)
+
+[DISABLE]
+
+INJECT:
+  db C5 FA 11 47 78
+unregistersymbol(vehs)
+unregistersymbol(INJECT)
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: ds.exe+2F82CA1
+
+ds.exe+2F82C77: C5 BA 5E 41 6C           - vdivss xmm0,xmm8,[rcx+6C]
+ds.exe+2F82C7C: C5 FA 59 CB              - vmulss xmm1,xmm0,xmm3
+ds.exe+2F82C80: C4 C1 72 59 D1           - vmulss xmm2,xmm1,xmm9
+ds.exe+2F82C85: C5 C2 5C FA              - vsubss xmm7,xmm7,xmm2
+ds.exe+2F82C89: C5 F8 2F F7              - vcomiss xmm6,xmm7
+ds.exe+2F82C8D: 76 06                    - jna ds.exe+2F82C95
+ds.exe+2F82C8F: C5 F8 57 C0              - vxorps xmm0,xmm0,xmm0
+ds.exe+2F82C93: EB 04                    - jmp ds.exe+2F82C99
+ds.exe+2F82C95: C5 E2 5D C7              - vminss xmm0,xmm3,xmm7
+ds.exe+2F82C99: C5 FA 10 BF 84 00 00 00  - vmovss xmm7,[rdi+00000084]
+// ---------- INJECTING HERE ----------
+ds.exe+2F82CA1: C5 FA 11 47 78           - vmovss [rdi+78],xmm0
+// ---------- DONE INJECTING  ----------
+ds.exe+2F82CA6: C5 F8 2F B3 D0 05 00 00  - vcomiss xmm6,[rbx+000005D0]
+ds.exe+2F82CAE: 76 39                    - jna ds.exe+2F82CE9
+ds.exe+2F82CB0: 8B 83 60 05 00 00        - mov eax,[rbx+00000560]
+ds.exe+2F82CB6: C1 E8 1E                 - shr eax,1E
+ds.exe+2F82CB9: 41 84 C6                 - test r14l,al
+ds.exe+2F82CBC: 75 2B                    - jne ds.exe+2F82CE9
+ds.exe+2F82CBE: 48 8B 83 98 08 00 00     - mov rax,[rbx+00000898]
+ds.exe+2F82CC5: 44 84 70 48              - test [rax+48],r14l
+ds.exe+2F82CC9: 75 1E                    - jne ds.exe+2F82CE9
+ds.exe+2F82CCB: 48 8D 4B 58              - lea rcx,[rbx+58]
+}
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>132951</ID>
+          <Description>"Current Durability"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>Float</VariableType>
+          <Address>vehs</Address>
+          <Offsets>
+            <Offset>78</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>132953</ID>
+          <Description>"Max Durability"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>Float</VariableType>
+          <Address>vehs</Address>
+          <Offsets>
+            <Offset>7c</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>132952</ID>
+          <Description>"Visual Condition (0 = Rustic, 1 = Clean)"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>Float</VariableType>
+          <Address>vehs</Address>
+          <Offsets>
+            <Offset>84</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>130643</ID>
+          <Description>"Vehicle Battery"</Description>
+          <Options moHideChildren="1" moDeactivateChildrenAsWell="1"/>
+          <LastState/>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>{ Game   : ds.exe
+  Version: 
+  Date   : 2022-04-02
+  Author : 19712
+
+  This script does blah blah blah
+}
+
+[ENABLE]
+
+aobscanmodule(INJECT,ds.exe,24 C0 00 00 00 C5 FA 10 40 08) // should be unique
+alloc(newmem,$1000,INJECT)
+alloc(vehb,8,ds.exe)
+registersymbol(vehb)
+label(code)
+label(return)
+
+newmem:
+
+code:
+mov [vehb],rax
+  vmovss xmm0,[rax+08]
+  jmp return
+vehb:
+dq 0
+
+INJECT+05:
+  jmp newmem
+return:
+registersymbol(INJECT)
+
+[DISABLE]
+
+INJECT+05:
+  db C5 FA 10 40 08
+unregistersymbol(vehb)
+unregistersymbol(INJECT)
+dealloc(newmem)
+dealloc(vehb)
+{
+// ORIGINAL CODE - INJECTION POINT: ds.exe+26E4D9C
+
+ds.exe+26E4D73: 48 85 C0                    - test rax,rax
+ds.exe+26E4D76: 74 6A                       - je ds.exe+26E4DE2
+ds.exe+26E4D78: 48 8B 40 68                 - mov rax,[rax+68]
+ds.exe+26E4D7C: 48 85 C0                    - test rax,rax
+ds.exe+26E4D7F: 48 8D 48 E0                 - lea rcx,[rax-20]
+ds.exe+26E4D83: 48 0F 44 CD                 - cmove rcx,rbp
+ds.exe+26E4D87: 48 85 C9                    - test rcx,rcx
+ds.exe+26E4D8A: 74 56                       - je ds.exe+26E4DE2
+ds.exe+26E4D8C: 48 8B 81 98 08 00 00        - mov rax,[rcx+00000898]
+ds.exe+26E4D93: C5 F8 29 B4 24 C0 00 00 00  - vmovaps [rsp+000000C0],xmm6
+// ---------- INJECTING HERE ----------
+ds.exe+26E4D9C: C5 FA 10 40 08              - vmovss xmm0,[rax+08]
+// ---------- DONE INJECTING  ----------
+ds.exe+26E4DA1: C5 FA 5E 48 0C              - vdivss xmm1,xmm0,[rax+0C]
+ds.exe+26E4DA6: C5 FA 11 0F                 - vmovss [rdi],xmm1
+ds.exe+26E4DAA: C5 FA 10 B1 E8 06 00 00     - vmovss xmm6,[rcx+000006E8]
+ds.exe+26E4DB2: 48 83 C1 58                 - add rcx,58
+ds.exe+26E4DB6: E8 45 5E 6F FF              - call ds.exe+1DDAC00
+ds.exe+26E4DBB: C5 CA 5E 80 2C 01 00 00     - vdivss xmm0,xmm6,[rax+0000012C]
+ds.exe+26E4DC3: C5 F8 28 B4 24 C0 00 00 00  - vmovaps xmm6,[rsp+000000C0]
+ds.exe+26E4DCC: C5 FA 11 03                 - vmovss [rbx],xmm0
+ds.exe+26E4DD0: 41 C6 06 01                 - mov byte ptr [r14],01
+ds.exe+26E4DD4: EB 0C                       - jmp ds.exe+26E4DE2
+}
+</AssemblerScript>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>130644</ID>
+              <Description>"Current Battery"</Description>
+              <ShowAsSigned>0</ShowAsSigned>
+              <VariableType>Float</VariableType>
+              <Address>vehb</Address>
+              <Offsets>
+                <Offset>8</Offset>
+              </Offsets>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>130645</ID>
+              <Description>"Max Battery"</Description>
+              <ShowAsSigned>0</ShowAsSigned>
+              <VariableType>Float</VariableType>
+              <Address>vehb</Address>
+              <Offsets>
+                <Offset>C</Offset>
+              </Offsets>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>130654</ID>
+      <Description>"Infinite Exo Battery"</Description>
+      <LastState/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : ds.exe
+  Version: 
+  Date   : 2022-04-03
+  Author : 19712
+
+  This script does blah blah blah
+}
+
+[ENABLE]
+
+aobscanmodule(INJECT,ds.exe,C5 FA 11 96 10 48 00 00) // should be unique
+alloc(newmem,$1000,INJECT)
+
+label(code)
+label(return)
+label(infb)
+
+newmem:
+
+code:
+movss xmm0,[infb]
+  vmovss [rsi+00004810],xmm0
+  jmp return
+infb:
+dq (float)1000.00
+INJECT:
+  jmp newmem
+  nop 3
+return:
+registersymbol(INJECT)
+
+[DISABLE]
+
+INJECT:
+  db C5 FA 11 96 10 48 00 00
+
+unregistersymbol(INJECT)
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: ds.exe+2802767
+
+ds.exe+2802730: 4C 8B 7C 24 48                 - mov r15,[rsp+48]
+ds.exe+2802735: 45 32 F6                       - xor r14l,r14l
+ds.exe+2802738: C4 41 78 2F E8                 - vcomiss xmm13,xmm8
+ds.exe+280273D: C5 7A 11 AE FC 47 00 00        - vmovss [rsi+000047FC],xmm13
+ds.exe+2802745: 76 43                          - jna ds.exe+280278A
+ds.exe+2802747: C7 86 F8 47 00 00 00 00 00 40  - mov [rsi+000047F8],40000000
+ds.exe+2802751: C5 FA 10 86 10 48 00 00        - vmovss xmm0,[rsi+00004810]
+ds.exe+2802759: C4 C1 7A 5C CD                 - vsubss xmm1,xmm0,xmm13
+ds.exe+280275E: C4 C1 72 5F D0                 - vmaxss xmm2,xmm1,xmm8
+ds.exe+2802763: C5 78 2F C2                    - vcomiss xmm8,xmm2
+// ---------- INJECTING HERE ----------
+ds.exe+2802767: C5 FA 11 96 10 48 00 00        - vmovss [rsi+00004810],xmm2
+// ---------- DONE INJECTING  ----------
+ds.exe+280276F: 0F 82 04 01 00 00              - jb ds.exe+2802879
+ds.exe+2802775: C5 AA 59 8E 04 48 00 00        - vmulss xmm1,xmm10,[rsi+00004804]
+ds.exe+280277D: C5 FA 11 8E 30 4B 00 00        - vmovss [rsi+00004B30],xmm1
+ds.exe+2802785: E9 EF 00 00 00                 - jmp ds.exe+2802879
+ds.exe+280278A: C5 FA 10 86 F8 47 00 00        - vmovss xmm0,[rsi+000047F8]
+ds.exe+2802792: C4 C1 78 2F C0                 - vcomiss xmm0,xmm8
+ds.exe+2802797: 76 12                          - jna ds.exe+28027AB
+ds.exe+2802799: C4 C1 7A 5C C4                 - vsubss xmm0,xmm0,xmm12
+ds.exe+280279E: C5 FA 11 86 F8 47 00 00        - vmovss [rsi+000047F8],xmm0
+ds.exe+28027A6: E9 CE 00 00 00                 - jmp ds.exe+2802879
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>132983</ID>
+      <Description>"self"</Description>
+      <LastState Value="" RealAddress="00000000"/>
+      <GroupHeader>1</GroupHeader>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>132955</ID>
+          <Description>"track_battery"</Description>
+          <LastState Activated="1"/>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>{ Game   : ds.exe
+  Version: 
+  Date   : 2025-07-12
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"ds.exe"+2F5C510)
+define(bytes,C5 FA 11 5F 08)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"ds.exe"+2F5C510)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //vmovss [rdi+08],xmm3
+  jmp return
+
+address:
+  jmp newmem
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // vmovss [rdi+08],xmm3
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: ds.exe+2F5C510
+
+ds.exe+2F5C4E8: E8 C3 FA FF FF     - call ds.exe+2F5BFB0
+ds.exe+2F5C4ED: C4 C1 78 2F C3     - vcomiss xmm0,xmm11
+ds.exe+2F5C4F2: 76 04              - jna ds.exe+2F5C4F8
+ds.exe+2F5C4F4: C5 3A 59 C0        - vmulss xmm8,xmm8,xmm0
+ds.exe+2F5C4F8: F6 47 48 02        - test byte ptr [rdi+48],02
+ds.exe+2F5C4FC: 75 19              - jne ds.exe+2F5C517
+ds.exe+2F5C4FE: C5 FA 10 47 08     - vmovss xmm0,[rdi+08]
+ds.exe+2F5C503: C4 C1 32 59 C8     - vmulss xmm1,xmm9,xmm8
+ds.exe+2F5C508: C5 FA 5C D1        - vsubss xmm2,xmm0,xmm1
+ds.exe+2F5C50C: C5 EA 5F DE        - vmaxss xmm3,xmm2,xmm6
+// ---------- INJECTING HERE ----------
+ds.exe+2F5C510: C5 FA 11 5F 08     - vmovss [rdi+08],xmm3
+// ---------- DONE INJECTING  ----------
+ds.exe+2F5C515: EB 05              - jmp ds.exe+2F5C51C
+ds.exe+2F5C517: C5 FA 10 5F 08     - vmovss xmm3,[rdi+08]
+ds.exe+2F5C51C: C5 F8 2F F3        - vcomiss xmm6,xmm3
+ds.exe+2F5C520: 72 21              - jb ds.exe+2F5C543
+ds.exe+2F5C522: C5 78 2F D6        - vcomiss xmm10,xmm6
+ds.exe+2F5C526: 76 1B              - jna ds.exe+2F5C543
+ds.exe+2F5C528: 45 84 FF           - test r15b,r15b
+ds.exe+2F5C52B: 75 09              - jne ds.exe+2F5C536
+ds.exe+2F5C52D: 8B 83 3C 01 00 00  - mov eax,[rbx+0000013C]
+ds.exe+2F5C533: 89 47 34           - mov [rdi+34],eax
+}
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>132960</ID>
+          <Description>"track_condition"</Description>
+          <LastState Activated="1"/>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>{ Game   : ds.exe
+  Version: 
+  Date   : 2025-07-12
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"ds.exe"+2F87D08)
+define(bytes,C5 FA 11 B7 84 00 00 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"ds.exe"+2F87D08)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //vmovss [rdi+00000084],xmm6
+  jmp return
+
+address:
+  jmp newmem
+  nop 3
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // vmovss [rdi+00000084],xmm6
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: ds.exe+2F87D08
+
+ds.exe+2F87CDA: C5 FA 10 15 AE 02 C0 00  - vmovss xmm2,[ds.exe+3B87F90]
+ds.exe+2F87CE2: C5 F8 2F D7              - vcomiss xmm2,xmm7
+ds.exe+2F87CE6: 76 10                    - jna ds.exe+2F87CF8
+ds.exe+2F87CE8: C5 B2 59 05 A4 E8 D8 00  - vmulss xmm0,xmm9,[ds.exe+3D16594]
+ds.exe+2F87CF0: C5 FA 58 CF              - vaddss xmm1,xmm0,xmm7
+ds.exe+2F87CF4: C5 F2 5D FA              - vminss xmm7,xmm1,xmm2
+ds.exe+2F87CF8: C5 F8 2F F7              - vcomiss xmm6,xmm7
+ds.exe+2F87CFC: 77 04                    - ja ds.exe+2F87D02
+ds.exe+2F87CFE: C5 BA 5D F7              - vminss xmm6,xmm8,xmm7
+ds.exe+2F87D02: C5 F8 28 7C 24 60        - vmovaps xmm7,[rsp+60]
+// ---------- INJECTING HERE ----------
+ds.exe+2F87D08: C5 FA 11 B7 84 00 00 00  - vmovss [rdi+00000084],xmm6
+// ---------- DONE INJECTING  ----------
+ds.exe+2F87D10: C5 BA 5C F6              - vsubss xmm6,xmm8,xmm6
+ds.exe+2F87D14: C5 F8 2E B7 9C 00 00 00  - vucomiss xmm6,[rdi+0000009C]
+ds.exe+2F87D1C: C5 78 28 44 24 50        - vmovaps xmm8,[rsp+50]
+ds.exe+2F87D22: 7A 02                    - jp ds.exe+2F87D26
+ds.exe+2F87D24: 74 6B                    - je ds.exe+2F87D91
+ds.exe+2F87D26: 48 63 77 60              - movsxd  rsi,dword ptr [rdi+60]
+ds.exe+2F87D2A: 48 89 AC 24 A8 00 00 00  - mov [rsp+000000A8],rbp
+ds.exe+2F87D32: 48 8B AB 80 01 00 00     - mov rbp,[rbx+00000180]
+ds.exe+2F87D39: 48 85 F6                 - test rsi,rsi
+ds.exe+2F87D3C: 7E 43                    - jle ds.exe+2F87D81
+}
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>132962</ID>
+          <Description>"ammo"</Description>
+          <LastState Activated="1"/>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>{ Game   : ds.exe
+  Version: 
+  Date   : 2025-07-12
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"ds.exe"+29382DA)
+define(bytes,66 44 89 30 0F B6 41 12)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"ds.exe"+29382DA)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  mov [rax],r14w
+  add [rax],1
+  movzx eax,byte ptr [rcx+12]
+  jmp return
+
+address:
+  jmp newmem
+  nop 3
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // mov [rax],r14w
+  // movzx eax,byte ptr [rcx+12]
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: ds.exe+29382DA
+
+ds.exe+29382B2: 48 83 EC 50           - sub rsp,50
+ds.exe+29382B6: 4D 63 C0              - movsxd  r8,r8d
+ds.exe+29382B9: 44 8B F2              - mov r14d,edx
+ds.exe+29382BC: 49 C1 E0 06           - shl r8,06
+ds.exe+29382C0: 48 89 74 24 38        - mov [rsp+38],rsi
+ds.exe+29382C5: 48 8B F1              - mov rsi,rcx
+ds.exe+29382C8: 49 8B 44 08 28        - mov rax,[r8+rcx+28]
+ds.exe+29382CD: 3B 50 58              - cmp edx,[rax+58]
+ds.exe+29382D0: 44 0F 43 70 58        - cmovae r14d,[rax+58]
+ds.exe+29382D5: 49 8B 44 08 50        - mov rax,[r8+rcx+50]
+// ---------- INJECTING HERE ----------
+ds.exe+29382DA: 66 44 89 30           - mov [rax],r14w
+// ---------- DONE INJECTING  ----------
+ds.exe+29382DE: 0F B6 41 12           - movzx eax,byte ptr [rcx+12]
+ds.exe+29382E2: 2C 37                 - sub al,37
+ds.exe+29382E4: 3C 01                 - cmp al,01
+ds.exe+29382E6: 0F 87 1A 01 00 00     - ja ds.exe+2938406
+ds.exe+29382EC: 48 8B 91 08 03 00 00  - mov rdx,[rcx+00000308]
+ds.exe+29382F3: B9 38 03 00 00        - mov ecx,00000338
+ds.exe+29382F8: 48 85 D2              - test rdx,rdx
+ds.exe+29382FB: 48 89 5C 24 48        - mov [rsp+48],rbx
+ds.exe+2938300: 48 89 6C 24 40        - mov [rsp+40],rbp
+ds.exe+2938305: 48 8D 82 18 03 00 00  - lea rax,[rdx+00000318]
+}
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>132965</ID>
+          <Description>"road_struction"</Description>
+          <LastState Activated="1"/>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>{ Game   : ds.exe
+  Version: 
+  Date   : 2025-07-12
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"ds.exe"+2C41572)
+define(bytes,01 81 10 02 00 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"ds.exe"+2C41572)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  add [rcx+00000210],ffff
+  add [rcx+00000214],ffff
+  add [rcx+00000218],ffff
+  add [rcx+0000021C],ffff
+  add [rcx+00000220],ffff
+  add [rcx+00000224],ffff
+  jmp return
+
+address:
+  jmp newmem
+  nop
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // add [rcx+00000210],eax
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: ds.exe+2C41572
+
+ds.exe+2C4154A: 41 55                    - push r13
+ds.exe+2C4154C: 41 56                    - push r14
+ds.exe+2C4154E: 41 57                    - push r15
+ds.exe+2C41550: 48 8D AC 24 70 FF FF FF  - lea rbp,[rsp-00000090]
+ds.exe+2C41558: 48 81 EC 90 01 00 00     - sub rsp,00000190
+ds.exe+2C4155F: 48 8B 05 CA FA 31 02     - mov rax,[ds.g_pAssertHook+AA90]
+ds.exe+2C41566: 48 33 C4                 - xor rax,rsp
+ds.exe+2C41569: 48 89 45 70              - mov [rbp+70],rax
+ds.exe+2C4156D: 8B 02                    - mov eax,[rdx]
+ds.exe+2C4156F: 4C 8B FA                 - mov r15,rdx
+// ---------- INJECTING HERE ----------
+ds.exe+2C41572: 01 81 10 02 00 00        - add [rcx+00000210],eax
+// ---------- DONE INJECTING  ----------
+ds.exe+2C41578: 48 8B F1                 - mov rsi,rcx
+ds.exe+2C4157B: 8B 1A                    - mov ebx,[rdx]
+ds.exe+2C4157D: 8B 42 04                 - mov eax,[rdx+04]
+ds.exe+2C41580: 01 81 14 02 00 00        - add [rcx+00000214],eax
+ds.exe+2C41586: 03 5A 04                 - add ebx,[rdx+04]
+ds.exe+2C41589: 8B 42 08                 - mov eax,[rdx+08]
+ds.exe+2C4158C: 01 81 18 02 00 00        - add [rcx+00000218],eax
+ds.exe+2C41592: 03 5A 08                 - add ebx,[rdx+08]
+ds.exe+2C41595: 8B 42 0C                 - mov eax,[rdx+0C]
+ds.exe+2C41598: 01 81 1C 02 00 00        - add [rcx+0000021C],eax
+}
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>132979</ID>
+          <Description>"granade"</Description>
+          <LastState Activated="1"/>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>{ Game   : ds.exe
+  Version: 
+  Date   : 2025-07-18
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"ds.exe"+2CAE531)
+define(bytes,66 45 89 84 4B 0A 01 00 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"ds.exe"+2CAE531)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //mov [r11+rcx*2+0000010A],r8w
+  jmp return
+
+address:
+  jmp newmem
+  nop 4
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // mov [r11+rcx*2+0000010A],r8w
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: ds.exe+2CAE531
+
+ds.exe+2CAE515: 38 10                       - cmp [rax],dl
+ds.exe+2CAE517: 74 11                       - je ds.exe+2CAE52A
+ds.exe+2CAE519: 41 FF C2                    - inc r10d
+ds.exe+2CAE51C: 49 FF C1                    - inc r9
+ds.exe+2CAE51F: 48 83 C0 06                 - add rax,06
+ds.exe+2CAE523: 49 83 F9 0A                 - cmp r9,0A
+ds.exe+2CAE527: 7C EC                       - jl ds.exe+2CAE515
+ds.exe+2CAE529: C3                          - ret 
+ds.exe+2CAE52A: 49 63 C2                    - movsxd  rax,r10d
+ds.exe+2CAE52D: 48 8D 0C 40                 - lea rcx,[rax+rax*2]
+// ---------- INJECTING HERE ----------
+ds.exe+2CAE531: 66 45 89 84 4B 0A 01 00 00  - mov [r11+rcx*2+0000010A],r8w
+// ---------- DONE INJECTING  ----------
+ds.exe+2CAE53A: C3                          - ret 
+ds.exe+2CAE53B: CC                          - int 3 
+ds.exe+2CAE53C: CC                          - int 3 
+ds.exe+2CAE53D: CC                          - int 3 
+ds.exe+2CAE53E: CC                          - int 3 
+ds.exe+2CAE53F: CC                          - int 3 
+ds.exe+2CAE540: CC                          - int 3 
+ds.exe+2CAE541: CC                          - int 3 
+ds.exe+2CAE542: CC                          - int 3 
+ds.exe+2CAE543: CC                          - int 3 
+}
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>132982</ID>
+          <Description>"blood bag"</Description>
+          <LastState Activated="1"/>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>{ Game   : ds.exe
+  Version: 
+  Date   : 2025-07-18
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"ds.exe"+2838901)
+define(bytes,C5 FA 11 83 38 48 00 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"ds.exe"+2838901)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //vmovss [rbx+00004838],xmm0
+  jmp return
+
+address:
+  jmp newmem
+  nop 3
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // vmovss [rbx+00004838],xmm0
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: ds.exe+2838901
+
+ds.exe+28388D9: C5 FA 10 8B 38 48 00 00  - vmovss xmm1,[rbx+00004838]
+ds.exe+28388E1: C5 F8 2F CE              - vcomiss xmm1,xmm6
+ds.exe+28388E5: C5 C0 57 FF              - vxorps xmm7,xmm7,xmm7
+ds.exe+28388E9: 76 0A                    - jna ds.exe+28388F5
+ds.exe+28388EB: C5 F2 5C C6              - vsubss xmm0,xmm1,xmm6
+ds.exe+28388EF: C5 E8 57 D2              - vxorps xmm2,xmm2,xmm2
+ds.exe+28388F3: EB 08                    - jmp ds.exe+28388FD
+ds.exe+28388F5: C5 CA 5C D1              - vsubss xmm2,xmm6,xmm1
+ds.exe+28388F9: C5 F8 57 C0              - vxorps xmm0,xmm0,xmm0
+ds.exe+28388FD: C5 F8 2F D7              - vcomiss xmm2,xmm7
+// ---------- INJECTING HERE ----------
+ds.exe+2838901: C5 FA 11 83 38 48 00 00  - vmovss [rbx+00004838],xmm0
+// ---------- DONE INJECTING  ----------
+ds.exe+2838909: C5 CA C2 C1 01           - vcmpltss xmm0,xmm6,xmm1
+ds.exe+283890E: C4 E3 71 4A C6 00        - vblendvps xmm0,xmm1,xmm6,xmm0
+ds.exe+2838914: C5 FA 58 8B 44 48 00 00  - vaddss xmm1,xmm0,[rbx+00004844]
+ds.exe+283891C: C5 FA 11 8B 44 48 00 00  - vmovss [rbx+00004844],xmm1
+ds.exe+2838924: 76 37                    - jna ds.exe+283895D
+ds.exe+2838926: 48 8B 4B 60              - mov rcx,[rbx+60]
+ds.exe+283892A: 48 8D 05 1F 88 2B 02     - lea rax,[ds.exe+4AF1150]
+ds.exe+2838931: C5 E8 57 0D 87 F6 34 01  - vxorps xmm1,xmm2,[ds.exe+3B87FC0]
+ds.exe+2838939: BA 95 01 00 00           - mov edx,00000195
+ds.exe+283893E: 48 89 44 24 28           - mov [rsp+28],rax
+}
+</AssemblerScript>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+</CheatTable>

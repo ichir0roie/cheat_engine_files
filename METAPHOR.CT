@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>4</ID>
+      <Description>"mp"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : METAPHOR.exe
+  Version: 
+  Date   : 2026-08-22
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"METAPHOR.exe"+3E3C3F)
+define(bytes,89 5F 10 8B C3)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"METAPHOR.exe"+3E3C3F)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //mov [rdi+10],ebx
+  mov [rdi+10],#555
+  mov eax,ebx
+  jmp return
+
+address:
+  jmp newmem
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // mov [rdi+10],ebx
+  // mov eax,ebx
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: METAPHOR.exe+3E3C3F
+
+METAPHOR.exe+3E3C20: 48 89 5C 24 08  - mov [rsp+08],rbx
+METAPHOR.exe+3E3C25: 57              - push rdi
+METAPHOR.exe+3E3C26: 48 83 EC 20     - sub rsp,20
+METAPHOR.exe+3E3C2A: 33 DB           - xor ebx,ebx
+METAPHOR.exe+3E3C2C: 48 8B F9        - mov rdi,rcx
+METAPHOR.exe+3E3C2F: 03 51 10        - add edx,[rcx+10]
+METAPHOR.exe+3E3C32: 0F 49 DA        - cmovns ebx,edx
+METAPHOR.exe+3E3C35: E8 36 28 00 00  - call METAPHOR.exe+3E6470
+METAPHOR.exe+3E3C3A: 3B D8           - cmp ebx,eax
+METAPHOR.exe+3E3C3C: 0F 4F D8        - cmovg ebx,eax
+// ---------- INJECTING HERE ----------
+METAPHOR.exe+3E3C3F: 89 5F 10        - mov [rdi+10],ebx
+// ---------- DONE INJECTING  ----------
+METAPHOR.exe+3E3C42: 8B C3           - mov eax,ebx
+METAPHOR.exe+3E3C44: 48 8B 5C 24 30  - mov rbx,[rsp+30]
+METAPHOR.exe+3E3C49: 48 83 C4 20     - add rsp,20
+METAPHOR.exe+3E3C4D: 5F              - pop rdi
+METAPHOR.exe+3E3C4E: C3              - ret 
+METAPHOR.exe+3E3C4F: CC              - int 3 
+METAPHOR.exe+3E3C50: 48 89 5C 24 08  - mov [rsp+08],rbx
+METAPHOR.exe+3E3C55: 48 89 7C 24 10  - mov [rsp+10],rdi
+METAPHOR.exe+3E3C5A: 4C 63 D2        - movsxd  r10,edx
+METAPHOR.exe+3E3C5D: 4C 8B D9        - mov r11,rcx
+}
+</AssemblerScript>
+      <Hotkeys>
+        <Hotkey>
+          <Action>Toggle Activation</Action>
+          <Keys>
+            <Key>113</Key>
+          </Keys>
+          <ID>0</ID>
+        </Hotkey>
+      </Hotkeys>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>17</ID>
+      <Description>"money"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : METAPHOR.exe
+  Version: 
+  Date   : 2026-09-01
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"METAPHOR.exe"+3F418E1)
+define(bytes,89 88 58 2C 02 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"METAPHOR.exe"+3F418E1)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //mov [rax+00022C58],ecx
+  mov [rax+00022C58],0010F447
+  jmp return
+
+address:
+  jmp newmem
+  nop
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // mov [rax+00022C58],ecx
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: METAPHOR.exe+3F418E1
+
+METAPHOR.exe+3F418BA: 48 29 C0                       - sub rax,rax
+METAPHOR.exe+3F418BD: 48 01 E8                       - add rax,rbp
+METAPHOR.exe+3F418C0: 5D                             - pop rbp
+METAPHOR.exe+3F418C1: 48 87 04 24                    - xchg [rsp],rax
+METAPHOR.exe+3F418C5: C3                             - ret 
+METAPHOR.exe+3F418C6: 66 2E 0F 1F 84 00 00 00 00 00  - nop word ptr cs:[rax+rax+00000000]
+METAPHOR.exe+3F418D0: B8 7F 96 98 00                 - mov eax,0098967F
+METAPHOR.exe+3F418D5: 39 C1                          - cmp ecx,eax
+METAPHOR.exe+3F418D7: 0F 47 C8                       - cmova ecx,eax
+METAPHOR.exe+3F418DA: 48 8B 05 2F CA 7E FE           - mov rax,[METAPHOR.exe+272E310]
+// ---------- INJECTING HERE ----------
+METAPHOR.exe+3F418E1: 89 88 58 2C 02 00              - mov [rax+00022C58],ecx
+// ---------- DONE INJECTING  ----------
+METAPHOR.exe+3F418E7: C3                             - ret 
+METAPHOR.exe+3F418E8: 4C 8D A4 24 FB 0F A2 C3        - lea r12,[rsp-3C5DF005]
+METAPHOR.exe+3F418F0: 4C 89 E6                       - mov rsi,r12
+METAPHOR.exe+3F418F3: 48 F7 D6                       - not rsi
+METAPHOR.exe+3F418F6: 48 21 DE                       - and rsi,rbx
+METAPHOR.exe+3F418F9: 48 D1 E6                       - shl rsi,1
+METAPHOR.exe+3F418FC: 49 C7 C2 85 5F 0F A2           - mov r10,FFFFFFFFA20F5F85
+METAPHOR.exe+3F41903: 49 31 DC                       - xor r12,rbx
+METAPHOR.exe+3F41906: 49 29 F4                       - sub r12,rsi
+METAPHOR.exe+3F41909: 48 8B 35 E1 03 8C 06           - mov rsi,[METAPHOR.exe+A801CF1]
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>18</ID>
+      <Description>"item"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : METAPHOR.exe
+  Version: 
+  Date   : 2026-09-12
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"METAPHOR.exe"+42502AB)
+define(bytes,44 88 94 03 00 0E 00 00)
+
+[ENABLE]
+
+
+assert(address,bytes)
+alloc(newmem,$1000,"METAPHOR.exe"+42502AB)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  mov r10b,#90
+  mov [rbx+rax+00000E00],r10b
+  jmp return
+
+address:
+  jmp newmem
+  nop 3
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // mov [rbx+rax+00000E00],r10b
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: METAPHOR.exe+42502AB
+
+METAPHOR.exe+4250288: 41 0F B6 E9              - movzx ebp,r9b
+METAPHOR.exe+425028C: 41 0F B6 F0              - movzx esi,r8b
+METAPHOR.exe+4250290: 0F B6 FA                 - movzx edi,dl
+METAPHOR.exe+4250293: 0F B7 D9                 - movzx ebx,cx
+METAPHOR.exe+4250296: E8 F5 08 16 FC           - call METAPHOR.exe+3B0B90
+METAPHOR.exe+425029B: 40 38 FE                 - cmp sil,dil
+METAPHOR.exe+425029E: 41 89 FA                 - mov r10d,edi
+METAPHOR.exe+42502A1: 49 89 C6                 - mov r14,rax
+METAPHOR.exe+42502A4: 41 89 DF                 - mov r15d,ebx
+METAPHOR.exe+42502A7: 44 0F 42 D6              - cmovb r10d,esi
+// ---------- INJECTING HERE ----------
+METAPHOR.exe+42502AB: 44 88 94 03 00 0E 00 00  - mov [rbx+rax+00000E00],r10b
+// ---------- DONE INJECTING  ----------
+METAPHOR.exe+42502B3: 40 84 ED                 - test bpl,bpl
+METAPHOR.exe+42502B6: 74 27                    - je METAPHOR.exe+42502DF
+METAPHOR.exe+42502B8: B9 EF 00 00 00           - mov ecx,000000EF
+METAPHOR.exe+42502BD: E8 1E 05 16 FC           - call METAPHOR.exe+3B07E0
+METAPHOR.exe+42502C2: B9 B2 48 03 6C           - mov ecx,6C0348B2
+METAPHOR.exe+42502C7: 33 0D 9F 56 4F 02        - xor ecx,[METAPHOR.exe+674596C]
+METAPHOR.exe+42502CD: 8D 58 01                 - lea ebx,[rax+01]
+METAPHOR.exe+42502D0: 89 DA                    - mov edx,ebx
+METAPHOR.exe+42502D2: E8 09 37 16 FC           - call METAPHOR.exe+3B39E0
+METAPHOR.exe+42502D7: 43 89 9C BE 00 4D 00 00  - mov [r14+r15*4+00004D00],ebx
+}
+</AssemblerScript>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+</CheatTable>

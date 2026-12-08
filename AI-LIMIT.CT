@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="46">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>1</ID>
+      <Description>"item"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : AI-LIMIT.exe
+  Version: 
+  Date   : 2025-08-10
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"GameAssembly.dll"+2417203)
+define(bytes,89 41 14 48 8B 4C 24 30)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"GameAssembly.dll"+2417203)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //mov [rcx+14],eax
+  mov [rcx+14],63
+  mov rcx,[rsp+30]
+  jmp return
+
+address:
+  jmp newmem
+  nop 3
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // mov [rcx+14],eax
+  // mov rcx,[rsp+30]
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: GameAssembly.dll+2417203
+
+GameAssembly.dll+24171DC: 4C 8D 44 24 30     - lea r8,[rsp+30]
+GameAssembly.dll+24171E1: 8B D7              - mov edx,edi
+GameAssembly.dll+24171E3: E8 B8 A5 1C FF     - call GameAssembly.dll+15E17A0
+GameAssembly.dll+24171E8: 84 C0              - test al,al
+GameAssembly.dll+24171EA: 0F 84 9F 00 00 00  - je GameAssembly.dll+241728F
+GameAssembly.dll+24171F0: 48 8B 4C 24 30     - mov rcx,[rsp+30]
+GameAssembly.dll+24171F5: 48 85 C9           - test rcx,rcx
+GameAssembly.dll+24171F8: 0F 84 A1 00 00 00  - je GameAssembly.dll+241729F
+GameAssembly.dll+24171FE: 8B 41 14           - mov eax,[rcx+14]
+GameAssembly.dll+2417201: 2B C6              - sub eax,esi
+// ---------- INJECTING HERE ----------
+GameAssembly.dll+2417203: 89 41 14           - mov [rcx+14],eax
+// ---------- DONE INJECTING  ----------
+GameAssembly.dll+2417206: 48 8B 4C 24 30     - mov rcx,[rsp+30]
+GameAssembly.dll+241720B: 48 85 C9           - test rcx,rcx
+GameAssembly.dll+241720E: 0F 84 8B 00 00 00  - je GameAssembly.dll+241729F
+GameAssembly.dll+2417214: 85 C0              - test eax,eax
+GameAssembly.dll+2417216: 7F 1D              - jg GameAssembly.dll+2417235
+GameAssembly.dll+2417218: 83 79 10 01        - cmp dword ptr [rcx+10],01
+GameAssembly.dll+241721C: 74 17              - je GameAssembly.dll+2417235
+GameAssembly.dll+241721E: 48 8B 4B 18        - mov rcx,[rbx+18]
+GameAssembly.dll+2417222: 48 85 C9           - test rcx,rcx
+GameAssembly.dll+2417225: 74 78              - je GameAssembly.dll+241729F
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>4</ID>
+      <Description>"exp"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : AI-LIMIT.exe
+  Version: 
+  Date   : 2025-08-10
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"GameAssembly.dll"+228C0C8)
+define(bytes,01 78 1C 48 8B 43 18)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"GameAssembly.dll"+228C0C8)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //add [rax+1C],edi
+  mov [rax+1C],ffffff
+  mov rax,[rbx+18]
+  jmp return
+
+address:
+  jmp newmem
+  nop 2
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // add [rax+1C],edi
+  // mov rax,[rbx+18]
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: GameAssembly.dll+228C0C8
+
+GameAssembly.dll+228C0AB: 48 85 C0              - test rax,rax
+GameAssembly.dll+228C0AE: 0F 84 A9 01 00 00     - je GameAssembly.dll+228C25D
+GameAssembly.dll+228C0B4: 8B 48 1C              - mov ecx,[rax+1C]
+GameAssembly.dll+228C0B7: 03 CF                 - add ecx,edi
+GameAssembly.dll+228C0B9: 79 0D                 - jns GameAssembly.dll+228C0C8
+GameAssembly.dll+228C0BB: 32 C0                 - xor al,al
+GameAssembly.dll+228C0BD: 48 8B 5C 24 60        - mov rbx,[rsp+60]
+GameAssembly.dll+228C0C2: 48 83 C4 50           - add rsp,50
+GameAssembly.dll+228C0C6: 5F                    - pop rdi
+GameAssembly.dll+228C0C7: C3                    - ret 
+// ---------- INJECTING HERE ----------
+GameAssembly.dll+228C0C8: 01 78 1C              - add [rax+1C],edi
+// ---------- DONE INJECTING  ----------
+GameAssembly.dll+228C0CB: 48 8B 43 18           - mov rax,[rbx+18]
+GameAssembly.dll+228C0CF: 48 85 C0              - test rax,rax
+GameAssembly.dll+228C0D2: 0F 84 85 01 00 00     - je GameAssembly.dll+228C25D
+GameAssembly.dll+228C0D8: 81 78 1C FF C9 9A 3B  - cmp [rax+1C],3B9AC9FF
+GameAssembly.dll+228C0DF: 0F 8F 55 01 00 00     - jg GameAssembly.dll+228C23A
+GameAssembly.dll+228C0E5: 48 8B 0D 24 5F 08 02  - mov rcx,[GameAssembly.dll+4312010]
+GameAssembly.dll+228C0EC: 83 B9 E0 00 00 00 00  - cmp dword ptr [rcx+000000E0],00
+GameAssembly.dll+228C0F3: 75 05                 - jne GameAssembly.dll+228C0FA
+GameAssembly.dll+228C0F5: E8 06 FA 1C FE        - call GameAssembly.il2cpp_runtime_class_init
+GameAssembly.dll+228C0FA: 33 D2                 - xor edx,edx
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>11</ID>
+      <Description>"buf gauge"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : AI-LIMIT.exe
+  Version: 
+  Date   : 2025-08-10
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"GameAssembly.dll"+22DB3AC)
+define(bytes,F3 0F 11 7B 18)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"GameAssembly.dll"+22DB3AC)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //movss [rbx+18],xmm7
+  //movss [rbx+18],xmm7
+  jmp return
+
+address:
+  jmp newmem
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // movss [rbx+18],xmm7
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: GameAssembly.dll+22DB3AC
+
+GameAssembly.dll+22DB386: 48 8B 05 B3 84 03 02  - mov rax,[GameAssembly.dll+4313840]
+GameAssembly.dll+22DB38D: 48 8B 80 B8 00 00 00  - mov rax,[rax+000000B8]
+GameAssembly.dll+22DB394: 80 38 00              - cmp byte ptr [rax],00
+GameAssembly.dll+22DB397: 74 05                 - je GameAssembly.dll+22DB39E
+GameAssembly.dll+22DB399: 0F 57 C0              - xorps xmm0,xmm0
+GameAssembly.dll+22DB39C: EB 07                 - jmp GameAssembly.dll+22DB3A5
+GameAssembly.dll+22DB39E: 33 C9                 - xor ecx,ecx
+GameAssembly.dll+22DB3A0: E8 5B 0B 00 01        - call GameAssembly.dll+32DBF00
+GameAssembly.dll+22DB3A5: F3 0F 5C F8           - subss xmm7,xmm0
+GameAssembly.dll+22DB3A9: 0F 2F F7              - comiss xmm6,xmm7
+// ---------- INJECTING HERE ----------
+GameAssembly.dll+22DB3AC: F3 0F 11 7B 18        - movss [rbx+18],xmm7
+// ---------- DONE INJECTING  ----------
+GameAssembly.dll+22DB3B1: 72 1A                 - jb GameAssembly.dll+22DB3CD
+GameAssembly.dll+22DB3B3: 33 D2                 - xor edx,edx
+GameAssembly.dll+22DB3B5: 48 8B CB              - mov rcx,rbx
+GameAssembly.dll+22DB3B8: E8 23 03 00 00        - call GameAssembly.dll+22DB6E0
+GameAssembly.dll+22DB3BD: 0F 28 7C 24 20        - movaps xmm7,[rsp+20]
+GameAssembly.dll+22DB3C2: 0F 28 74 24 30        - movaps xmm6,[rsp+30]
+GameAssembly.dll+22DB3C7: 48 83 C4 40           - add rsp,40
+GameAssembly.dll+22DB3CB: 5B                    - pop rbx
+GameAssembly.dll+22DB3CC: C3                    - ret 
+GameAssembly.dll+22DB3CD: 48 8B 05 6C 84 03 02  - mov rax,[GameAssembly.dll+4313840]
+}
+</AssemblerScript>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+</CheatTable>

@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>1</ID>
+      <Description>"item"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : mgs4.exe
+  Version: 
+  Date   : 2026-08-28
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"mgs4.exe"+6CE3B)
+define(bytes,66 89 48 14 79 06)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"mgs4.exe"+6CE3B)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //mov [rax+14],cx
+  mov [rax+14],63
+  jns mgs4.exe+6CE47
+  jmp return
+
+address:
+  jmp newmem
+  nop
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // mov [rax+14],cx
+  // jns mgs4.exe+6CE47
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: mgs4.exe+6CE3B
+
+mgs4.exe+6CE1C: 48 8D 05 ED 74 D1 01  - lea rax,[mgs4.exe+1D84310]
+mgs4.exe+6CE23: 48 8D 04 C8           - lea rax,[rax+rcx*8]
+mgs4.exe+6CE27: 48 85 C0              - test rax,rax
+mgs4.exe+6CE2A: 74 21                 - je mgs4.exe+6CE4D
+mgs4.exe+6CE2C: 0F B7 48 14           - movzx ecx,word ptr [rax+14]
+mgs4.exe+6CE30: 66 85 C9              - test cx,cx
+mgs4.exe+6CE33: 7F 03                 - jg mgs4.exe+6CE38
+mgs4.exe+6CE35: 33 C0                 - xor eax,eax
+mgs4.exe+6CE37: C3                    - ret 
+mgs4.exe+6CE38: 66 2B CA              - sub cx,dx
+// ---------- INJECTING HERE ----------
+mgs4.exe+6CE3B: 66 89 48 14           - mov [rax+14],cx
+// ---------- DONE INJECTING  ----------
+mgs4.exe+6CE3F: 79 06                 - jns mgs4.exe+6CE47
+mgs4.exe+6CE41: 33 C9                 - xor ecx,ecx
+mgs4.exe+6CE43: 66 89 48 14           - mov [rax+14],cx
+mgs4.exe+6CE47: B8 01 00 00 00        - mov eax,00000001
+mgs4.exe+6CE4C: C3                    - ret 
+mgs4.exe+6CE4D: B8 FF FF FF FF        - mov eax,FFFFFFFF
+mgs4.exe+6CE52: C3                    - ret 
+mgs4.exe+6CE53: CC                    - int 3 
+mgs4.exe+6CE54: CC                    - int 3 
+mgs4.exe+6CE55: CC                    - int 3 
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>4</ID>
+      <Description>"ammo"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : mgs4.exe
+  Version: 
+  Date   : 2026-08-29
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"mgs4.exe"+6E2C7)
+define(bytes,66 41 89 80 A0 00 00 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"mgs4.exe"+6E2C7)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //mov [r8+000000A0],ax
+  mov [r8+000000A0],3e7
+  jmp return
+
+address:
+  jmp newmem
+  nop 3
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // mov [r8+000000A0],ax
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: mgs4.exe+6E2C7
+
+mgs4.exe+6E29B: 48 8D 0C 40                 - lea rcx,[rax+rax*2]
+mgs4.exe+6E29F: 8B C6                       - mov eax,esi
+mgs4.exe+6E2A1: 49 2B C3                    - sub rax,r11
+mgs4.exe+6E2A4: 4C 8D 04 CF                 - lea r8,[rdi+rcx*8]
+mgs4.exe+6E2A8: 83 FA 0F                    - cmp edx,0F
+mgs4.exe+6E2AB: 4C 0F 44 C8                 - cmove r9,rax
+mgs4.exe+6E2AF: 41 0F B7 80 A0 00 00 00     - movzx eax,word ptr [r8+000000A0]
+mgs4.exe+6E2B7: 66 41 2B C2                 - sub ax,r10w
+mgs4.exe+6E2BB: 4D 03 CB                    - add r9,r11
+mgs4.exe+6E2BE: 66 41 0F 45 80 A0 00 00 00  - cmovne ax,[r8+000000A0]
+// ---------- INJECTING HERE ----------
+mgs4.exe+6E2C7: 66 41 89 80 A0 00 00 00     - mov [r8+000000A0],ax
+// ---------- DONE INJECTING  ----------
+mgs4.exe+6E2CF: 40 84 73 2C                 - test [rbx+2C],sil
+mgs4.exe+6E2D3: 0F 84 EE 00 00 00           - je mgs4.exe+6E3C7
+mgs4.exe+6E2D9: 8B D6                       - mov edx,esi
+mgs4.exe+6E2DB: 48 8B CB                    - mov rcx,rbx
+mgs4.exe+6E2DE: E8 7D 01 00 00              - call mgs4.exe+6E460
+mgs4.exe+6E2E3: 4C 8B C8                    - mov r9,rax
+mgs4.exe+6E2E6: 0F B7 48 28                 - movzx ecx,word ptr [rax+28]
+mgs4.exe+6E2EA: 66 FF 48 30                 - dec word ptr [rax+30]
+mgs4.exe+6E2EE: 48 8D 14 49                 - lea rdx,[rcx+rcx*2]
+mgs4.exe+6E2F2: 66 FF 8C D7 A0 00 00 00     - dec word ptr [rdi+rdx*8+000000A0]
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>5</ID>
+      <Description>"throw"</Description>
+      <LastState/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : mgs4.exe
+  Version: 
+  Date   : 2026-08-29
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"mgs4.exe"+6E3BF)
+define(bytes,66 41 89 80 A0 00 00 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"mgs4.exe"+6E3BF)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //mov [r8+000000A0],ax
+  mov [r8+000000A0],3e7
+  jmp return
+
+address:
+  jmp newmem
+  nop 3
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // mov [r8+000000A0],ax
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: mgs4.exe+6E3BF
+
+mgs4.exe+6E38F: 41 83 F9 0F                 - cmp r9d,0F
+mgs4.exe+6E393: BE 01 00 00 00              - mov esi,00000001
+mgs4.exe+6E398: 48 8D 0C 40                 - lea rcx,[rax+rax*2]
+mgs4.exe+6E39C: 4C 8D 04 CF                 - lea r8,[rdi+rcx*8]
+mgs4.exe+6E3A0: 41 0F B6 CA                 - movzx ecx,r10b
+mgs4.exe+6E3A4: 41 0F B7 80 A0 00 00 00     - movzx eax,word ptr [r8+000000A0]
+mgs4.exe+6E3AC: 0F 44 CE                    - cmove ecx,esi
+mgs4.exe+6E3AF: 66 41 2B C3                 - sub ax,r11w
+mgs4.exe+6E3B3: 48 85 C9                    - test rcx,rcx
+mgs4.exe+6E3B6: 66 41 0F 45 80 A0 00 00 00  - cmovne ax,[r8+000000A0]
+// ---------- INJECTING HERE ----------
+mgs4.exe+6E3BF: 66 41 89 80 A0 00 00 00     - mov [r8+000000A0],ax
+// ---------- DONE INJECTING  ----------
+mgs4.exe+6E3C7: 48 89 1D 32 7B D1 01        - mov [mgs4.exe+1D85F00],rbx
+mgs4.exe+6E3CE: 48 3B 1D 3B 7B D1 01        - cmp rbx,[mgs4.exe+1D85F10]
+mgs4.exe+6E3D5: 48 8B 7C 24 38              - mov rdi,[rsp+38]
+mgs4.exe+6E3DA: 48 8B 74 24 30              - mov rsi,[rsp+30]
+mgs4.exe+6E3DF: 75 18                       - jne mgs4.exe+6E3F9
+mgs4.exe+6E3E1: 48 8B 05 40 A7 BB 01        - mov rax,[mgs4.exe+1C28B28]
+mgs4.exe+6E3E8: 0F B7 4B 30                 - movzx ecx,word ptr [rbx+30]
+mgs4.exe+6E3EC: 66 89 88 DC 0A 00 00        - mov [rax+00000ADC],cx
+mgs4.exe+6E3F3: 48 83 C4 20                 - add rsp,20
+mgs4.exe+6E3F7: 5B                          - pop rbx
+}
+</AssemblerScript>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+</CheatTable>

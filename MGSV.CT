@@ -1,0 +1,1021 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>8</ID>
+      <Description>"mag"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : METAL GEAR SOLID V: THE PHANTOM PAIN
+  Version: 
+  Date   : 2024-12-29
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"mgsvtpp.exe"+92CCFC0)
+define(bytes,66 44 89 1C 48)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"mgsvtpp.exe"+92CCFC0)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //mov [rax+rcx*2],r11w
+  jmp return
+
+address:
+  jmp newmem
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // mov [rax+rcx*2],r11w
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: mgsvtpp.exe+92CCFC0
+
+mgsvtpp.exe+92CCF9E: FF C8                 - dec eax
+mgsvtpp.exe+92CCFA0: 83 F8 07              - cmp eax,07
+mgsvtpp.exe+92CCFA3: 77 30                 - ja mgsvtpp.exe+92CCFD5
+mgsvtpp.exe+92CCFA5: 44 0F B6 4C 24 28     - movzx r9d,byte ptr [rsp+28]
+mgsvtpp.exe+92CCFAB: 49 8B 42 50           - mov rax,[r10+50]
+mgsvtpp.exe+92CCFAF: 48 8D 0C 49           - lea rcx,[rcx+rcx*2]
+mgsvtpp.exe+92CCFB3: 45 84 C9              - test r9b,r9b
+mgsvtpp.exe+92CCFB6: 74 08                 - je mgsvtpp.exe+92CCFC0
+mgsvtpp.exe+92CCFB8: 66 44 89 5C 48 02     - mov [rax+rcx*2+02],r11w
+mgsvtpp.exe+92CCFBE: EB 05                 - jmp mgsvtpp.exe+92CCFC5
+// ---------- INJECTING HERE ----------
+mgsvtpp.exe+92CCFC0: 66 44 89 1C 48        - mov [rax+rcx*2],r11w
+// ---------- DONE INJECTING  ----------
+mgsvtpp.exe+92CCFC5: 49 8B 4A 58           - mov rcx,[r10+58]
+mgsvtpp.exe+92CCFC9: 45 89 D8              - mov r8d,r11d
+mgsvtpp.exe+92CCFCC: 48 8B 01              - mov rax,[rcx]
+mgsvtpp.exe+92CCFCF: FF A0 00 01 00 00     - jmp qword ptr [rax+00000100]
+mgsvtpp.exe+92CCFD5: F3 C3                 - repe ret 
+mgsvtpp.exe+92CCFD7: F7 D0                 - not eax
+mgsvtpp.exe+92CCFD9: 41 21 C3              - and r11d,eax
+mgsvtpp.exe+92CCFDC: C1 D3 10              - rcl ebx,10
+mgsvtpp.exe+92CCFDF: 44 31 DB              - xor ebx,r11d
+mgsvtpp.exe+92CCFE2: 4C 8D 1D A7 61 27 04  - lea r11,[mgsvtpp.exe+D543190]
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>57</ID>
+      <Description>"sub mag"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : METAL GEAR SOLID V: THE PHANTOM PAIN
+  Version: 
+  Date   : 2025-01-02
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"mgsvtpp.exe"+92CCFB8)
+define(bytes,66 44 89 5C 48 02)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"mgsvtpp.exe"+92CCFB8)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //mov [rax+rcx*2+02],r11w
+  jmp return
+
+address:
+  jmp newmem
+  nop
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // mov [rax+rcx*2+02],r11w
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: mgsvtpp.exe+92CCFB8
+
+mgsvtpp.exe+92CCF98: 66 44 89 0C 48     - mov [rax+rcx*2],r9w
+mgsvtpp.exe+92CCF9D: C3                 - ret 
+mgsvtpp.exe+92CCF9E: FF C8              - dec eax
+mgsvtpp.exe+92CCFA0: 83 F8 07           - cmp eax,07
+mgsvtpp.exe+92CCFA3: 77 30              - ja mgsvtpp.exe+92CCFD5
+mgsvtpp.exe+92CCFA5: 44 0F B6 4C 24 28  - movzx r9d,byte ptr [rsp+28]
+mgsvtpp.exe+92CCFAB: 49 8B 42 50        - mov rax,[r10+50]
+mgsvtpp.exe+92CCFAF: 48 8D 0C 49        - lea rcx,[rcx+rcx*2]
+mgsvtpp.exe+92CCFB3: 45 84 C9           - test r9b,r9b
+mgsvtpp.exe+92CCFB6: 74 08              - je mgsvtpp.exe+92CCFC0
+// ---------- INJECTING HERE ----------
+mgsvtpp.exe+92CCFB8: 66 44 89 5C 48 02  - mov [rax+rcx*2+02],r11w
+// ---------- DONE INJECTING  ----------
+mgsvtpp.exe+92CCFBE: EB 05              - jmp mgsvtpp.exe+92CCFC5
+mgsvtpp.exe+92CCFC0: E9 3B 30 8B 04     - jmp 14DB80000
+mgsvtpp.exe+92CCFC5: 49 8B 4A 58        - mov rcx,[r10+58]
+mgsvtpp.exe+92CCFC9: 45 89 D8           - mov r8d,r11d
+mgsvtpp.exe+92CCFCC: 48 8B 01           - mov rax,[rcx]
+mgsvtpp.exe+92CCFCF: FF A0 00 01 00 00  - jmp qword ptr [rax+00000100]
+mgsvtpp.exe+92CCFD5: F3 C3              - repe ret 
+mgsvtpp.exe+92CCFD7: F7 D0              - not eax
+mgsvtpp.exe+92CCFD9: 41 21 C3           - and r11d,eax
+mgsvtpp.exe+92CCFDC: C1 D3 10           - rcl ebx,10
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>12</ID>
+      <Description>"ammo"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : METAL GEAR SOLID V: THE PHANTOM PAIN
+  Version: 
+  Date   : 2024-12-29
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"mgsvtpp.exe"+92CD252)
+define(bytes,66 41 89 14 00)
+
+[ENABLE]
+
+
+assert(address,bytes)
+alloc(newmem,$1000,"mgsvtpp.exe"+92CD252)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //mov [r8+rax],dx
+  jmp return
+
+address:
+  jmp newmem
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // mov [r8+rax],dx
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: mgsvtpp.exe+92CD252
+
+mgsvtpp.exe+92CD21C: 48 8D 64 24 08              - lea rsp,[rsp+08]
+mgsvtpp.exe+92CD221: 0F 8B 26 3C 21 FC           - jnp mgsvtpp.exe+54E0E4D
+mgsvtpp.exe+92CD227: 66 0F 1F 84 00 00 00 00 00  - nop word ptr [rax+rax+00000000]
+mgsvtpp.exe+92CD230: 48 63 C2                    - movsxd  rax,edx
+mgsvtpp.exe+92CD233: 4C 8D 04 00                 - lea r8,[rax+rax]
+mgsvtpp.exe+92CD237: 48 8B 81 A0 00 00 00        - mov rax,[rcx+000000A0]
+mgsvtpp.exe+92CD23E: 42 0F B7 14 00              - movzx edx,word ptr [rax+r8]
+mgsvtpp.exe+92CD243: 48 8B 81 98 00 00 00        - mov rax,[rcx+00000098]
+mgsvtpp.exe+92CD24A: 41 39 D1                    - cmp r9d,edx
+mgsvtpp.exe+92CD24D: 66 41 0F 42 D1              - cmovb dx,r9w
+// ---------- INJECTING HERE ----------
+mgsvtpp.exe+92CD252: 66 41 89 14 00              - mov [r8+rax],dx
+// ---------- DONE INJECTING  ----------
+mgsvtpp.exe+92CD257: C3                          - ret 
+mgsvtpp.exe+92CD258: 4D 31 DB                    - xor r11,r11
+mgsvtpp.exe+92CD25B: 4C 0B 1C 24                 - or r11,[rsp]
+mgsvtpp.exe+92CD25F: 48 8D 64 24 08              - lea rsp,[rsp+08]
+mgsvtpp.exe+92CD264: 48 8B 14 24                 - mov rdx,[rsp]
+mgsvtpp.exe+92CD268: 48 89 1C 24                 - mov [rsp],rbx
+mgsvtpp.exe+92CD26C: 48 8D 1D DD D8 3B FC        - lea rbx,[mgsvtpp.exe+568AB50]
+mgsvtpp.exe+92CD273: 48 87 1C 24                 - xchg [rsp],rbx
+mgsvtpp.exe+92CD277: C3                          - ret 
+mgsvtpp.exe+92CD278: 4C 29 3C 24                 - sub [rsp],r15
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>17</ID>
+      <Description>"suppress"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : METAL GEAR SOLID V: THE PHANTOM PAIN
+  Version: 
+  Date   : 2024-12-29
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"mgsvtpp.exe"+92CDBD0)
+define(bytes,46 88 4C 01 04)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"mgsvtpp.exe"+92CDBD0)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //mov [rcx+r8+04],r9b
+  jmp return
+
+address:
+  jmp newmem
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // mov [rcx+r8+04],r9b
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: mgsvtpp.exe+92CDBD0
+
+mgsvtpp.exe+92CDBB0: 8B 14 88           - mov edx,[rax+rcx*4]
+mgsvtpp.exe+92CDBB3: 89 D0              - mov eax,edx
+mgsvtpp.exe+92CDBB5: 83 E0 1F           - and eax,1F
+mgsvtpp.exe+92CDBB8: FF C8              - dec eax
+mgsvtpp.exe+92CDBBA: 83 F8 07           - cmp eax,07
+mgsvtpp.exe+92CDBBD: 77 44              - ja mgsvtpp.exe+92CDC03
+mgsvtpp.exe+92CDBBF: 48 8D 0C 49        - lea rcx,[rcx+rcx*2]
+mgsvtpp.exe+92CDBC3: 4C 8D 04 09        - lea r8,[rcx+rcx]
+mgsvtpp.exe+92CDBC7: 49 8B 4A 50        - mov rcx,[r10+50]
+mgsvtpp.exe+92CDBCB: 46 38 4C 01 04     - cmp [rcx+r8+04],r9b
+// ---------- INJECTING HERE ----------
+mgsvtpp.exe+92CDBD0: 46 88 4C 01 04     - mov [rcx+r8+04],r9b
+// ---------- DONE INJECTING  ----------
+mgsvtpp.exe+92CDBD5: 0F 95 D0           - setne al
+mgsvtpp.exe+92CDBD8: 84 C0              - test al,al
+mgsvtpp.exe+92CDBDA: 74 27              - je mgsvtpp.exe+92CDC03
+mgsvtpp.exe+92CDBDC: 49 8B 42 50        - mov rax,[r10+50]
+mgsvtpp.exe+92CDBE0: 41 F6 44 00 05 02  - test byte ptr [r8+rax+05],02
+mgsvtpp.exe+92CDBE6: 74 1B              - je mgsvtpp.exe+92CDC03
+mgsvtpp.exe+92CDBE8: 49 8B 4A 58        - mov rcx,[r10+58]
+mgsvtpp.exe+92CDBEC: 48 8B 01           - mov rax,[rcx]
+mgsvtpp.exe+92CDBEF: 45 84 C9           - test r9b,r9b
+mgsvtpp.exe+92CDBF2: 75 06              - jne mgsvtpp.exe+92CDBFA
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>36</ID>
+      <Description>"level researh"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : METAL GEAR SOLID V: THE PHANTOM PAIN
+  Version: 
+  Date   : 2024-12-30
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"mgsvtpp.exe"+F9D85C)
+define(bytes,01 8B 7C 9E 00 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"mgsvtpp.exe"+F9D85C)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  add [rbx+00009E7C],ecx
+  mov [rbx+00009E7C],fffff
+  jmp return
+
+address:
+  jmp newmem
+  nop
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // add [rbx+00009E7C],ecx
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: mgsvtpp.exe+F9D85C
+
+mgsvtpp.exe+F9D82C: 48 8D 73 20                          - lea rsi,[rbx+20]
+mgsvtpp.exe+F9D830: 48 8B 86 78 9C 00 00                 - mov rax,[rsi+00009C78]
+mgsvtpp.exe+F9D837: 41 8B 14 07                          - mov edx,[r15+rax]
+mgsvtpp.exe+F9D83B: 48 8B 86 80 9C 00 00                 - mov rax,[rsi+00009C80]
+mgsvtpp.exe+F9D842: 45 8B 04 07                          - mov r8d,[r15+rax]
+mgsvtpp.exe+F9D846: 48 8B 86 88 9C 00 00                 - mov rax,[rsi+00009C88]
+mgsvtpp.exe+F9D84D: 45 8B 0C 07                          - mov r9d,[r15+rax]
+mgsvtpp.exe+F9D851: 48 8B CE                             - mov rcx,rsi
+mgsvtpp.exe+F9D854: E8 77 AF 84 FF                       - call mgsvtpp.exe+7E87D0
+mgsvtpp.exe+F9D859: 0F B7 C8                             - movzx ecx,ax
+// ---------- INJECTING HERE ----------
+mgsvtpp.exe+F9D85C: 01 8B 7C 9E 00 00                    - add [rbx+00009E7C],ecx
+// ---------- DONE INJECTING  ----------
+mgsvtpp.exe+F9D862: B2 09                                - mov dl,09
+mgsvtpp.exe+F9D864: 66 66 66 66 0F 1F 84 00 00 00 00 00  - nop word ptr [rax+rax+00000000]
+mgsvtpp.exe+F9D870: 0F B6 CA                             - movzx ecx,dl
+mgsvtpp.exe+F9D873: 66 3B 84 4F D0 EB 39 02              - cmp ax,[rdi+rcx*2+0239EBD0]
+mgsvtpp.exe+F9D87B: 73 0A                                - jae mgsvtpp.exe+F9D887
+mgsvtpp.exe+F9D87D: 80 C2 FF                             - add dl,-01
+mgsvtpp.exe+F9D880: 80 FA 01                             - cmp dl,01
+mgsvtpp.exe+F9D883: 73 EB                                - jae mgsvtpp.exe+F9D870
+mgsvtpp.exe+F9D885: 32 D2                                - xor dl,dl
+mgsvtpp.exe+F9D887: 0F B6 FA                             - movzx edi,dl
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>32</ID>
+      <Description>"level dev"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : METAL GEAR SOLID V: THE PHANTOM PAIN
+  Version: 
+  Date   : 2024-12-30
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"mgsvtpp.exe"+F9D348)
+define(bytes,01 8B 84 9E 00 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"mgsvtpp.exe"+F9D348)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //add [rbx+00009E84],ecx
+  mov [rbx+00009E84],fffff
+  jmp return
+
+address:
+  jmp newmem
+  nop
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // add [rbx+00009E84],ecx
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: mgsvtpp.exe+F9D348
+
+mgsvtpp.exe+F9D318: 48 8D 73 20              - lea rsi,[rbx+20]
+mgsvtpp.exe+F9D31C: 48 8B 86 78 9C 00 00     - mov rax,[rsi+00009C78]
+mgsvtpp.exe+F9D323: 41 8B 14 07              - mov edx,[r15+rax]
+mgsvtpp.exe+F9D327: 48 8B 86 80 9C 00 00     - mov rax,[rsi+00009C80]
+mgsvtpp.exe+F9D32E: 45 8B 04 07              - mov r8d,[r15+rax]
+mgsvtpp.exe+F9D332: 48 8B 86 88 9C 00 00     - mov rax,[rsi+00009C88]
+mgsvtpp.exe+F9D339: 45 8B 0C 07              - mov r9d,[r15+rax]
+mgsvtpp.exe+F9D33D: 48 8B CE                 - mov rcx,rsi
+mgsvtpp.exe+F9D340: E8 AB AF 84 FF           - call mgsvtpp.exe+7E82F0
+mgsvtpp.exe+F9D345: 0F B7 C8                 - movzx ecx,ax
+// ---------- INJECTING HERE ----------
+mgsvtpp.exe+F9D348: 01 8B 84 9E 00 00        - add [rbx+00009E84],ecx
+// ---------- DONE INJECTING  ----------
+mgsvtpp.exe+F9D34E: B2 09                    - mov dl,09
+mgsvtpp.exe+F9D350: 0F B6 CA                 - movzx ecx,dl
+mgsvtpp.exe+F9D353: 66 3B 84 4F D0 EB 39 02  - cmp ax,[rdi+rcx*2+0239EBD0]
+mgsvtpp.exe+F9D35B: 73 0A                    - jae mgsvtpp.exe+F9D367
+mgsvtpp.exe+F9D35D: 80 C2 FF                 - add dl,-01
+mgsvtpp.exe+F9D360: 80 FA 01                 - cmp dl,01
+mgsvtpp.exe+F9D363: 73 EB                    - jae mgsvtpp.exe+F9D350
+mgsvtpp.exe+F9D365: 32 D2                    - xor dl,dl
+mgsvtpp.exe+F9D367: 0F B6 FA                 - movzx edi,dl
+mgsvtpp.exe+F9D36A: 66 FF 84 7B E8 9E 00 00  - inc word ptr [rbx+rdi*2+00009EE8]
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>34</ID>
+      <Description>"level spy"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : METAL GEAR SOLID V: THE PHANTOM PAIN
+  Version: 
+  Date   : 2024-12-30
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"mgsvtpp.exe"+F9D738)
+define(bytes,01 8B 80 9E 00 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"mgsvtpp.exe"+F9D738)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //add [rbx+00009E80],ecx
+  mov [rbx+00009E80],fffff
+  jmp return
+
+address:
+  jmp newmem
+  nop
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // add [rbx+00009E80],ecx
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: mgsvtpp.exe+F9D738
+
+mgsvtpp.exe+F9D708: 48 8D 73 20              - lea rsi,[rbx+20]
+mgsvtpp.exe+F9D70C: 48 8B 86 78 9C 00 00     - mov rax,[rsi+00009C78]
+mgsvtpp.exe+F9D713: 41 8B 14 07              - mov edx,[r15+rax]
+mgsvtpp.exe+F9D717: 48 8B 86 80 9C 00 00     - mov rax,[rsi+00009C80]
+mgsvtpp.exe+F9D71E: 45 8B 04 07              - mov r8d,[r15+rax]
+mgsvtpp.exe+F9D722: 48 8B 86 88 9C 00 00     - mov rax,[rsi+00009C88]
+mgsvtpp.exe+F9D729: 45 8B 0C 07              - mov r9d,[r15+rax]
+mgsvtpp.exe+F9D72D: 48 8B CE                 - mov rcx,rsi
+mgsvtpp.exe+F9D730: E8 AB B2 84 FF           - call mgsvtpp.exe+7E89E0
+mgsvtpp.exe+F9D735: 0F B7 C8                 - movzx ecx,ax
+// ---------- INJECTING HERE ----------
+mgsvtpp.exe+F9D738: 01 8B 80 9E 00 00        - add [rbx+00009E80],ecx
+// ---------- DONE INJECTING  ----------
+mgsvtpp.exe+F9D73E: B2 09                    - mov dl,09
+mgsvtpp.exe+F9D740: 0F B6 CA                 - movzx ecx,dl
+mgsvtpp.exe+F9D743: 66 3B 84 4F D0 EB 39 02  - cmp ax,[rdi+rcx*2+0239EBD0]
+mgsvtpp.exe+F9D74B: 73 0A                    - jae mgsvtpp.exe+F9D757
+mgsvtpp.exe+F9D74D: 80 C2 FF                 - add dl,-01
+mgsvtpp.exe+F9D750: 80 FA 01                 - cmp dl,01
+mgsvtpp.exe+F9D753: 73 EB                    - jae mgsvtpp.exe+F9D740
+mgsvtpp.exe+F9D755: 32 D2                    - xor dl,dl
+mgsvtpp.exe+F9D757: 0F B6 FA                 - movzx edi,dl
+mgsvtpp.exe+F9D75A: 66 FF 84 7B 10 9F 00 00  - inc word ptr [rbx+rdi*2+00009F10]
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>25</ID>
+      <Description>"level tec"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : METAL GEAR SOLID V: THE PHANTOM PAIN
+  Version: 
+  Date   : 2024-12-30
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"mgsvtpp.exe"+F9D102)
+define(bytes,01 8B 74 9E 00 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"mgsvtpp.exe"+F9D102)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //add [rbx+00009E74],ecx
+  mov [rbx+00009E74],fffff
+  jmp return
+
+address:
+  jmp newmem
+  nop
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // add [rbx+00009E74],ecx
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: mgsvtpp.exe+F9D102
+
+mgsvtpp.exe+F9D0CE: 66 FF 83 94 9E 00 00     - inc word ptr [rbx+00009E94]
+mgsvtpp.exe+F9D0D5: 48 8B 83 98 9C 00 00     - mov rax,[rbx+00009C98]
+mgsvtpp.exe+F9D0DC: 41 8B 14 07              - mov edx,[r15+rax]
+mgsvtpp.exe+F9D0E0: 48 8B 83 A0 9C 00 00     - mov rax,[rbx+00009CA0]
+mgsvtpp.exe+F9D0E7: 45 8B 04 07              - mov r8d,[r15+rax]
+mgsvtpp.exe+F9D0EB: 48 8B 83 A8 9C 00 00     - mov rax,[rbx+00009CA8]
+mgsvtpp.exe+F9D0F2: 45 8B 0C 07              - mov r9d,[r15+rax]
+mgsvtpp.exe+F9D0F6: 48 8D 4B 20              - lea rcx,[rbx+20]
+mgsvtpp.exe+F9D0FA: E8 31 B5 84 FF           - call mgsvtpp.exe+7E8630
+mgsvtpp.exe+F9D0FF: 0F B7 C8                 - movzx ecx,ax
+// ---------- INJECTING HERE ----------
+mgsvtpp.exe+F9D102: 01 8B 74 9E 00 00        - add [rbx+00009E74],ecx
+// ---------- DONE INJECTING  ----------
+mgsvtpp.exe+F9D108: B2 09                    - mov dl,09
+mgsvtpp.exe+F9D10A: 66 0F 1F 44 00 00        - nop word ptr [rax+rax+00]
+mgsvtpp.exe+F9D110: 0F B6 CA                 - movzx ecx,dl
+mgsvtpp.exe+F9D113: 66 3B 84 4F D0 EB 39 02  - cmp ax,[rdi+rcx*2+0239EBD0]
+mgsvtpp.exe+F9D11B: 73 0A                    - jae mgsvtpp.exe+F9D127
+mgsvtpp.exe+F9D11D: 80 C2 FF                 - add dl,-01
+mgsvtpp.exe+F9D120: 80 FA 01                 - cmp dl,01
+mgsvtpp.exe+F9D123: 73 EB                    - jae mgsvtpp.exe+F9D110
+mgsvtpp.exe+F9D125: 32 D2                    - xor dl,dl
+mgsvtpp.exe+F9D127: 0F B6 FA                 - movzx edi,dl
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>27</ID>
+      <Description>"level sup"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : METAL GEAR SOLID V: THE PHANTOM PAIN
+  Version: 
+  Date   : 2024-12-30
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"mgsvtpp.exe"+F9D439)
+define(bytes,01 8B 78 9E 00 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"mgsvtpp.exe"+F9D439)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //add [rbx+00009E78],ecx
+  mov [rbx+00009E78],fffff
+  jmp return
+
+address:
+  jmp newmem
+  nop
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // add [rbx+00009E78],ecx
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: mgsvtpp.exe+F9D439
+
+mgsvtpp.exe+F9D409: 48 8D 7B 20                 - lea rdi,[rbx+20]
+mgsvtpp.exe+F9D40D: 48 8B 87 78 9C 00 00        - mov rax,[rdi+00009C78]
+mgsvtpp.exe+F9D414: 41 8B 14 07                 - mov edx,[r15+rax]
+mgsvtpp.exe+F9D418: 48 8B 87 80 9C 00 00        - mov rax,[rdi+00009C80]
+mgsvtpp.exe+F9D41F: 45 8B 04 07                 - mov r8d,[r15+rax]
+mgsvtpp.exe+F9D423: 48 8B 87 88 9C 00 00        - mov rax,[rdi+00009C88]
+mgsvtpp.exe+F9D42A: 45 8B 0C 07                 - mov r9d,[r15+rax]
+mgsvtpp.exe+F9D42E: 48 8B CF                    - mov rcx,rdi
+mgsvtpp.exe+F9D431: E8 9A B7 84 FF              - call mgsvtpp.exe+7E8BD0
+mgsvtpp.exe+F9D436: 0F B7 C8                    - movzx ecx,ax
+// ---------- INJECTING HERE ----------
+mgsvtpp.exe+F9D439: 01 8B 78 9E 00 00           - add [rbx+00009E78],ecx
+// ---------- DONE INJECTING  ----------
+mgsvtpp.exe+F9D43F: B2 09                       - mov dl,09
+mgsvtpp.exe+F9D441: 4C 8D 05 B8 2B 06 FF        - lea r8,[mgsvtpp.exe]
+mgsvtpp.exe+F9D448: 0F 1F 84 00 00 00 00 00     - nop dword ptr [rax+rax+00000000]
+mgsvtpp.exe+F9D450: 0F B6 CA                    - movzx ecx,dl
+mgsvtpp.exe+F9D453: 66 41 3B 84 48 D0 EB 39 02  - cmp ax,[r8+rcx*2+0239EBD0]
+mgsvtpp.exe+F9D45C: 73 0A                       - jae mgsvtpp.exe+F9D468
+mgsvtpp.exe+F9D45E: 80 C2 FF                    - add dl,-01
+mgsvtpp.exe+F9D461: 80 FA 01                    - cmp dl,01
+mgsvtpp.exe+F9D464: 73 EA                       - jae mgsvtpp.exe+F9D450
+mgsvtpp.exe+F9D466: 32 D2                       - xor dl,dl
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>38</ID>
+      <Description>"level combat"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : METAL GEAR SOLID V: THE PHANTOM PAIN
+  Version: 
+  Date   : 2024-12-30
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"mgsvtpp.exe"+F9CF33)
+define(bytes,01 8B 70 9E 00 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"mgsvtpp.exe"+F9CF33)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //add [rbx+00009E70],ecx
+  mov [rbx+00009E70],fffff
+  jmp return
+
+address:
+  jmp newmem
+  nop
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // add [rbx+00009E70],ecx
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: mgsvtpp.exe+F9CF33
+
+mgsvtpp.exe+F9CF03: 48 8D 73 20              - lea rsi,[rbx+20]
+mgsvtpp.exe+F9CF07: 48 8B 86 78 9C 00 00     - mov rax,[rsi+00009C78]
+mgsvtpp.exe+F9CF0E: 41 8B 14 07              - mov edx,[r15+rax]
+mgsvtpp.exe+F9CF12: 48 8B 86 80 9C 00 00     - mov rax,[rsi+00009C80]
+mgsvtpp.exe+F9CF19: 45 8B 04 07              - mov r8d,[r15+rax]
+mgsvtpp.exe+F9CF1D: 48 8B 86 88 9C 00 00     - mov rax,[rsi+00009C88]
+mgsvtpp.exe+F9CF24: 45 8B 0C 07              - mov r9d,[r15+rax]
+mgsvtpp.exe+F9CF28: 48 8B CE                 - mov rcx,rsi
+mgsvtpp.exe+F9CF2B: E8 80 B5 84 FF           - call mgsvtpp.exe+7E84B0
+mgsvtpp.exe+F9CF30: 0F B7 C8                 - movzx ecx,ax
+// ---------- INJECTING HERE ----------
+mgsvtpp.exe+F9CF33: 01 8B 70 9E 00 00        - add [rbx+00009E70],ecx
+// ---------- DONE INJECTING  ----------
+mgsvtpp.exe+F9CF39: B2 09                    - mov dl,09
+mgsvtpp.exe+F9CF3B: 0F 1F 44 00 00           - nop dword ptr [rax+rax+00]
+mgsvtpp.exe+F9CF40: 0F B6 CA                 - movzx ecx,dl
+mgsvtpp.exe+F9CF43: 66 3B 84 4F D0 EB 39 02  - cmp ax,[rdi+rcx*2+0239EBD0]
+mgsvtpp.exe+F9CF4B: 73 0A                    - jae mgsvtpp.exe+F9CF57
+mgsvtpp.exe+F9CF4D: 80 C2 FF                 - add dl,-01
+mgsvtpp.exe+F9CF50: 80 FA 01                 - cmp dl,01
+mgsvtpp.exe+F9CF53: 73 EB                    - jae mgsvtpp.exe+F9CF40
+mgsvtpp.exe+F9CF55: 32 D2                    - xor dl,dl
+mgsvtpp.exe+F9CF57: 0F B6 FA                 - movzx edi,dl
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>49</ID>
+      <Description>"level def"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : METAL GEAR SOLID V: THE PHANTOM PAIN
+  Version: 
+  Date   : 2024-12-31
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"mgsvtpp.exe"+F9D9AB)
+define(bytes,01 8B 88 9E 00 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"mgsvtpp.exe"+F9D9AB)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //add [rbx+00009E88],ecx
+  mov [rbx+00009E88],fffff
+  jmp return
+
+address:
+  jmp newmem
+  nop
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // add [rbx+00009E88],ecx
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: mgsvtpp.exe+F9D9AB
+
+mgsvtpp.exe+F9D97B: 48 8D 73 20              - lea rsi,[rbx+20]
+mgsvtpp.exe+F9D97F: 48 8B 86 78 9C 00 00     - mov rax,[rsi+00009C78]
+mgsvtpp.exe+F9D986: 41 8B 14 07              - mov edx,[r15+rax]
+mgsvtpp.exe+F9D98A: 48 8B 86 80 9C 00 00     - mov rax,[rsi+00009C80]
+mgsvtpp.exe+F9D991: 45 8B 04 07              - mov r8d,[r15+rax]
+mgsvtpp.exe+F9D995: 48 8B 86 88 9C 00 00     - mov rax,[rsi+00009C88]
+mgsvtpp.exe+F9D99C: 45 8B 0C 07              - mov r9d,[r15+rax]
+mgsvtpp.exe+F9D9A0: 48 8B CE                 - mov rcx,rsi
+mgsvtpp.exe+F9D9A3: E8 08 AB 84 FF           - call mgsvtpp.exe+7E84B0
+mgsvtpp.exe+F9D9A8: 0F B7 C8                 - movzx ecx,ax
+// ---------- INJECTING HERE ----------
+mgsvtpp.exe+F9D9AB: 01 8B 88 9E 00 00        - add [rbx+00009E88],ecx
+// ---------- DONE INJECTING  ----------
+mgsvtpp.exe+F9D9B1: B2 09                    - mov dl,09
+mgsvtpp.exe+F9D9B3: 0F B6 CA                 - movzx ecx,dl
+mgsvtpp.exe+F9D9B6: 66 3B 84 4F D0 EB 39 02  - cmp ax,[rdi+rcx*2+0239EBD0]
+mgsvtpp.exe+F9D9BE: 73 0A                    - jae mgsvtpp.exe+F9D9CA
+mgsvtpp.exe+F9D9C0: 80 C2 FF                 - add dl,-01
+mgsvtpp.exe+F9D9C3: 80 FA 01                 - cmp dl,01
+mgsvtpp.exe+F9D9C6: 73 EB                    - jae mgsvtpp.exe+F9D9B3
+mgsvtpp.exe+F9D9C8: 32 D2                    - xor dl,dl
+mgsvtpp.exe+F9D9CA: 0F B6 FA                 - movzx edi,dl
+mgsvtpp.exe+F9D9CD: 66 FF 84 7B 38 9F 00 00  - inc word ptr [rbx+rdi*2+00009F38]
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>29</ID>
+      <Description>"resource"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : METAL GEAR SOLID V: THE PHANTOM PAIN
+  Version: 
+  Date   : 2024-12-30
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"mgsvtpp.exe"+59E7BBE)
+define(bytes,81 24 30 01 00 E0 FF)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"mgsvtpp.exe"+59E7BBE)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //and [rax+rsi],FFE00001
+  mov [rax+rsi],FFEFFFF0
+  jmp return
+
+address:
+  jmp newmem
+  nop 2
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // and [rax+rsi],FFE00001
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: mgsvtpp.exe+59E7BBE
+
+mgsvtpp.exe+59E7B9C: 83 24 30 FE           - and dword ptr [rax+rsi],-02
+mgsvtpp.exe+59E7BA0: 48 8B 8B F0 11 00 00  - mov rcx,[rbx+000011F0]
+mgsvtpp.exe+59E7BA7: 31 C0                 - xor eax,eax
+mgsvtpp.exe+59E7BA9: 84 D2                 - test dl,dl
+mgsvtpp.exe+59E7BAB: 0F 95 D0              - setne al
+mgsvtpp.exe+59E7BAE: 09 04 31              - or [rcx+rsi],eax
+mgsvtpp.exe+59E7BB1: 84 D2                 - test dl,dl
+mgsvtpp.exe+59E7BB3: 74 02                 - je mgsvtpp.exe+59E7BB7
+mgsvtpp.exe+59E7BB5: F7 DF                 - neg edi
+mgsvtpp.exe+59E7BB7: 48 8B 83 F0 11 00 00  - mov rax,[rbx+000011F0]
+// ---------- INJECTING HERE ----------
+mgsvtpp.exe+59E7BBE: 81 24 30 01 00 E0 FF  - and [rax+rsi],FFE00001
+// ---------- DONE INJECTING  ----------
+mgsvtpp.exe+59E7BC5: 48 8B 8B F0 11 00 00  - mov rcx,[rbx+000011F0]
+mgsvtpp.exe+59E7BCC: 8D 04 3F              - lea eax,[rdi+rdi]
+mgsvtpp.exe+59E7BCF: 09 04 31              - or [rcx+rsi],eax
+mgsvtpp.exe+59E7BD2: 48 8B 8B F8 11 00 00  - mov rcx,[rbx+000011F8]
+mgsvtpp.exe+59E7BD9: 8B 04 31              - mov eax,[rcx+rsi]
+mgsvtpp.exe+59E7BDC: D1 E8                 - shr eax,1
+mgsvtpp.exe+59E7BDE: A8 01                 - test al,01
+mgsvtpp.exe+59E7BE0: 75 13                 - jne mgsvtpp.exe+59E7BF5
+mgsvtpp.exe+59E7BE2: 85 FF                 - test edi,edi
+mgsvtpp.exe+59E7BE4: 74 0F                 - je mgsvtpp.exe+59E7BF5
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>67</ID>
+      <Description>"elec rail gun"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : METAL GEAR SOLID V: THE PHANTOM PAIN
+  Version: 
+  Date   : 2025-01-02
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"mgsvtpp.exe"+1729D46)
+define(bytes,44 89 B7 A0 01 00 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"mgsvtpp.exe"+1729D46)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //mov [rdi+000001A0],r14d
+  add [rdi+000001A0],40400000
+  jmp return
+
+address:
+  jmp newmem
+  nop 2
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // mov [rdi+000001A0],r14d
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: mgsvtpp.exe+1729D46
+
+mgsvtpp.exe+1729D18: 49 8B 07                 - mov rax,[r15]
+mgsvtpp.exe+1729D1B: 48 8D 4C 24 70           - lea rcx,[rsp+70]
+mgsvtpp.exe+1729D20: 48 89 4C 24 20           - mov [rsp+20],rcx
+mgsvtpp.exe+1729D25: 4C 8D 87 40 02 00 00     - lea r8,[rdi+00000240]
+mgsvtpp.exe+1729D2C: 41 B9 9E 7F E0 A7        - mov r9d,A7E07F9E
+mgsvtpp.exe+1729D32: 49 8B CF                 - mov rcx,r15
+mgsvtpp.exe+1729D35: 41 8B D4                 - mov edx,r12d
+mgsvtpp.exe+1729D38: FF 50 28                 - call qword ptr [rax+28]
+mgsvtpp.exe+1729D3B: 45 33 F6                 - xor r14d,r14d
+mgsvtpp.exe+1729D3E: 66 44 89 B7 44 01 00 00  - mov [rdi+00000144],r14w
+// ---------- INJECTING HERE ----------
+mgsvtpp.exe+1729D46: 44 89 B7 A0 01 00 00     - mov [rdi+000001A0],r14d
+// ---------- DONE INJECTING  ----------
+mgsvtpp.exe+1729D4D: 44 89 B7 AC 01 00 00     - mov [rdi+000001AC],r14d
+mgsvtpp.exe+1729D54: E9 A0 00 00 00           - jmp mgsvtpp.exe+1729DF9
+mgsvtpp.exe+1729D59: 48 8B 44 24 40           - mov rax,[rsp+40]
+mgsvtpp.exe+1729D5E: 45 32 ED                 - xor r13b,r13b
+mgsvtpp.exe+1729D61: 44 8B B8 60 05 00 00     - mov r15d,[rax+00000560]
+mgsvtpp.exe+1729D68: 41 C1 EF 06              - shr r15d,06
+mgsvtpp.exe+1729D6C: 41 80 E7 01              - and r15b,01
+mgsvtpp.exe+1729D70: 83 7C 24 54 01           - cmp dword ptr [rsp+54],01
+mgsvtpp.exe+1729D75: 75 07                    - jne mgsvtpp.exe+1729D7E
+mgsvtpp.exe+1729D77: 83 7C 24 48 03           - cmp dword ptr [rsp+48],03
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>69</ID>
+      <Description>"item len"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : METAL GEAR SOLID V: THE PHANTOM PAIN
+  Version: 
+  Date   : 2025-01-04
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"mgsvtpp.exe"+1286A3F)
+define(bytes,F3 0F 11 7C F8 04)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"mgsvtpp.exe"+1286A3F)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //movss [rax+rdi*8+04],xmm7
+  jmp return
+
+address:
+  jmp newmem
+  nop
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // movss [rax+rdi*8+04],xmm7
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: mgsvtpp.exe+1286A3F
+
+mgsvtpp.exe+1286A1A: 0F 28 CF           - movaps xmm1,xmm7
+mgsvtpp.exe+1286A1D: 48 8B CD           - mov rcx,rbp
+mgsvtpp.exe+1286A20: E8 AB 06 F7 FF     - call mgsvtpp.exe+11F70D0
+mgsvtpp.exe+1286A25: C6 45 39 01        - mov byte ptr [rbp+39],01
+mgsvtpp.exe+1286A29: 48 8B 46 50        - mov rax,[rsi+50]
+mgsvtpp.exe+1286A2D: F3 0F 10 44 F8 04  - movss xmm0,[rax+rdi*8+04]
+mgsvtpp.exe+1286A33: 0F 2F F0           - comiss xmm6,xmm0
+mgsvtpp.exe+1286A36: 73 07              - jae mgsvtpp.exe+1286A3F
+mgsvtpp.exe+1286A38: F3 0F 5C C6        - subss xmm0,xmm6
+mgsvtpp.exe+1286A3C: 0F 28 F8           - movaps xmm7,xmm0
+// ---------- INJECTING HERE ----------
+mgsvtpp.exe+1286A3F: F3 0F 11 7C F8 04  - movss [rax+rdi*8+04],xmm7
+// ---------- DONE INJECTING  ----------
+mgsvtpp.exe+1286A45: 0F 28 7C 24 20     - movaps xmm7,[rsp+20]
+mgsvtpp.exe+1286A4A: 4C 8B 64 24 78     - mov r12,[rsp+78]
+mgsvtpp.exe+1286A4F: 48 8B 7C 24 70     - mov rdi,[rsp+70]
+mgsvtpp.exe+1286A54: 48 8B 6C 24 68     - mov rbp,[rsp+68]
+mgsvtpp.exe+1286A59: 0F 28 74 24 30     - movaps xmm6,[rsp+30]
+mgsvtpp.exe+1286A5E: 48 8B 5C 24 60     - mov rbx,[rsp+60]
+mgsvtpp.exe+1286A63: 4C 8B 74 24 40     - mov r14,[rsp+40]
+mgsvtpp.exe+1286A68: 48 83 C4 48        - add rsp,48
+mgsvtpp.exe+1286A6C: 41 5F              - pop r15
+mgsvtpp.exe+1286A6E: 5E                 - pop rsi
+}
+</AssemblerScript>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+</CheatTable>

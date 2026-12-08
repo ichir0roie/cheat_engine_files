@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>8</ID>
+      <Description>"atb"</Description>
+      <LastState/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : FINAL FANTASY VII REBIRTH
+  Version: 
+  Date   : 2025-02-03
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+[ENABLE]
+
+aobscanmodule(INJECT,ff7rebirth_.exe,C5 FA 11 B0 A8 20 00 00) // should be unique
+alloc(newmem,$1000,INJECT)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  vmovss [rax+000020A8],xmm6
+  mov [rax+000020A8],453B8000
+  jmp return
+
+INJECT:
+  jmp newmem
+  nop 3
+return:
+registersymbol(INJECT)
+
+[DISABLE]
+
+INJECT:
+  db C5 FA 11 B0 A8 20 00 00
+
+unregistersymbol(INJECT)
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: ff7rebirth_.exe+CF0889
+
+ff7rebirth_.exe+CF0862: E9 01 00 00 00           - jmp ff7rebirth_.exe+CF0868
+ff7rebirth_.exe+CF0867: CC                       - int 3 
+ff7rebirth_.exe+CF0868: B8 38 00 00 00           - mov eax,00000038
+ff7rebirth_.exe+CF086D: E8 0E A6 46 01           - call ff7rebirth_.exe+215AE80
+ff7rebirth_.exe+CF0872: 48 2B E0                 - sub rsp,rax
+ff7rebirth_.exe+CF0875: C5 F8 29 74 24 20        - vmovaps [rsp+20],xmm6
+ff7rebirth_.exe+CF087B: C5 F8 28 F2              - vmovaps xmm6,xmm2
+ff7rebirth_.exe+CF087F: E8 60 8F 12 00           - call ff7rebirth_.exe+E197E4
+ff7rebirth_.exe+CF0884: 48 85 C0                 - test rax,rax
+ff7rebirth_.exe+CF0887: 74 08                    - je ff7rebirth_.exe+CF0891
+// ---------- INJECTING HERE ----------
+ff7rebirth_.exe+CF0889: C5 FA 11 B0 A8 20 00 00  - vmovss [rax+000020A8],xmm6
+// ---------- DONE INJECTING  ----------
+ff7rebirth_.exe+CF0891: C5 F8 28 74 24 20        - vmovaps xmm6,[rsp+20]
+ff7rebirth_.exe+CF0897: 48 83 C4 38              - add rsp,38
+ff7rebirth_.exe+CF089B: C3                       - ret 
+ff7rebirth_.exe+CF089C: B8 B8 00 00 00           - mov eax,000000B8
+ff7rebirth_.exe+CF08A1: E8 DA A5 46 01           - call ff7rebirth_.exe+215AE80
+ff7rebirth_.exe+CF08A6: 48 2B E0                 - sub rsp,rax
+ff7rebirth_.exe+CF08A9: 45 33 DB                 - xor r11d,r11d
+ff7rebirth_.exe+CF08AC: 44 8A D2                 - mov r10b,dl
+ff7rebirth_.exe+CF08AF: 44 38 1D CB EC 2E 08     - cmp [ff7rebirth_.exe+8FDF581],r11b
+ff7rebirth_.exe+CF08B6: 74 18                    - je ff7rebirth_.exe+CF08D0
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>9</ID>
+      <Description>"mp"</Description>
+      <LastState/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : FINAL FANTASY VII REBIRTH
+  Version: 
+  Date   : 2025-02-03
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+[ENABLE]
+
+aobscanmodule(INJECT,ff7rebirth_.exe,89 BB AC 03 00 00 89) // should be unique
+alloc(newmem,$1000,INJECT)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //mov [rbx+000003AC],edi
+  mov [rbx+000003AC],63
+  jmp return
+
+INJECT:
+  jmp newmem
+  nop
+return:
+registersymbol(INJECT)
+
+[DISABLE]
+
+INJECT:
+  db 89 BB AC 03 00 00
+
+unregistersymbol(INJECT)
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: ff7rebirth_.exe+A8230E
+
+ff7rebirth_.exe+A822E6: 44 88 7D A3        - mov [rbp-5D],r15b
+ff7rebirth_.exe+A822EA: 44 88 7D AB        - mov [rbp-55],r15b
+ff7rebirth_.exe+A822EE: 44 88 7D B7        - mov [rbp-49],r15b
+ff7rebirth_.exe+A822F2: 44 88 7D C3        - mov [rbp-3D],r15b
+ff7rebirth_.exe+A822F6: 44 88 7D CF        - mov [rbp-31],r15b
+ff7rebirth_.exe+A822FA: 44 88 7D E7        - mov [rbp-19],r15b
+ff7rebirth_.exe+A822FE: 44 88 7D FF        - mov [rbp-01],r15b
+ff7rebirth_.exe+A82302: 44 88 7D 0F        - mov [rbp+0F],r15b
+ff7rebirth_.exe+A82306: 44 89 7D 13        - mov [rbp+13],r15d
+ff7rebirth_.exe+A8230A: 44 88 7D 17        - mov [rbp+17],r15b
+// ---------- INJECTING HERE ----------
+ff7rebirth_.exe+A8230E: 89 BB AC 03 00 00  - mov [rbx+000003AC],edi
+// ---------- DONE INJECTING  ----------
+ff7rebirth_.exe+A82314: 89 78 18           - mov [rax+18],edi
+ff7rebirth_.exe+A82317: 48 8B 4D 1F        - mov rcx,[rbp+1F]
+ff7rebirth_.exe+A8231B: 48 85 C9           - test rcx,rcx
+ff7rebirth_.exe+A8231E: 74 0A              - je ff7rebirth_.exe+A8232A
+ff7rebirth_.exe+A82320: 48 8D 54 24 20     - lea rdx,[rsp+20]
+ff7rebirth_.exe+A82325: E8 4A B7 5C 00     - call ff7rebirth_.exe+104DA74
+ff7rebirth_.exe+A8232A: 48 8B D3           - mov rdx,rbx
+ff7rebirth_.exe+A8232D: E8 0A 06 00 00     - call ff7rebirth_.exe+A8293C
+ff7rebirth_.exe+A82332: 48 8D 4C 24 20     - lea rcx,[rsp+20]
+ff7rebirth_.exe+A82337: E8 DC A3 54 00     - call ff7rebirth_.exe+FCC718
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>10</ID>
+      <Description>"item use"</Description>
+      <LastState/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : FINAL FANTASY VII REBIRTH
+  Version: 
+  Date   : 2025-02-03
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+[ENABLE]
+
+aobscanmodule(INJECT,ff7rebirth_.exe,89 48 0C 48 8B 5C 24 30 48 8B) // should be unique
+alloc(newmem,$1000,INJECT)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //mov [rax+0C],ecx
+  mov [rax+0C],50
+  mov rbx,[rsp+30]
+  jmp return
+
+INJECT:
+  jmp newmem
+  nop 3
+return:
+registersymbol(INJECT)
+
+[DISABLE]
+
+INJECT:
+  db 89 48 0C 48 8B 5C 24 30
+
+unregistersymbol(INJECT)
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: ff7rebirth_.exe+1969DE8
+
+ff7rebirth_.exe+1969DC5: 33 D2              - xor edx,edx
+ff7rebirth_.exe+1969DC7: 48 85 C0           - test rax,rax
+ff7rebirth_.exe+1969DCA: 74 1F              - je ff7rebirth_.exe+1969DEB
+ff7rebirth_.exe+1969DCC: 80 78 02 03        - cmp byte ptr [rax+02],03
+ff7rebirth_.exe+1969DD0: 0F 84 BE 17 18 01  - je ff7rebirth_.exe+2AEB594
+ff7rebirth_.exe+1969DD6: 80 78 02 06        - cmp byte ptr [rax+02],06
+ff7rebirth_.exe+1969DDA: 0F 84 9C 17 18 01  - je ff7rebirth_.exe+2AEB57C
+ff7rebirth_.exe+1969DE0: 8B 48 0C           - mov ecx,[rax+0C]
+ff7rebirth_.exe+1969DE3: 2B CE              - sub ecx,esi
+ff7rebirth_.exe+1969DE5: 0F 48 CA           - cmovs ecx,edx
+// ---------- INJECTING HERE ----------
+ff7rebirth_.exe+1969DE8: 89 48 0C           - mov [rax+0C],ecx
+// ---------- DONE INJECTING  ----------
+ff7rebirth_.exe+1969DEB: 48 8B 5C 24 30     - mov rbx,[rsp+30]
+ff7rebirth_.exe+1969DF0: 48 8B 74 24 38     - mov rsi,[rsp+38]
+ff7rebirth_.exe+1969DF5: 48 83 C4 20        - add rsp,20
+ff7rebirth_.exe+1969DF9: 5F                 - pop rdi
+ff7rebirth_.exe+1969DFA: C3                 - ret 
+ff7rebirth_.exe+1969DFB: CC                 - int 3 
+ff7rebirth_.exe+1969DFC: 48 89 5C 24 10     - mov [rsp+10],rbx
+ff7rebirth_.exe+1969E01: 48 89 6C 24 18     - mov [rsp+18],rbp
+ff7rebirth_.exe+1969E06: 48 89 74 24 20     - mov [rsp+20],rsi
+ff7rebirth_.exe+1969E0B: 57                 - push rdi
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>11</ID>
+      <Description>"craft no sub"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : FINAL FANTASY VII REBIRTH
+  Version: 
+  Date   : 2025-02-17
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"ff7rebirth_.exe"+3F1DD47)
+define(bytes,41 2B CE 4C 89 7D B7)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"ff7rebirth_.exe"+3F1DD47)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //sub ecx,r14d
+  mov [rbp-49],r15
+  jmp return
+
+address:
+  jmp newmem
+  nop 2
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // sub ecx,r14d
+  // mov [rbp-49],r15
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: ff7rebirth_.exe+3F1DD47
+
+ff7rebirth_.exe+3F1DD21: E8 3A CC 23 FE     - call ff7rebirth_.exe+215A960
+ff7rebirth_.exe+3F1DD26: 48 2B E0           - sub rsp,rax
+ff7rebirth_.exe+3F1DD29: 45 8B F0           - mov r14d,r8d
+ff7rebirth_.exe+3F1DD2C: 48 8B FA           - mov rdi,rdx
+ff7rebirth_.exe+3F1DD2F: E8 BC 4F 09 FD     - call ff7rebirth_.exe+FB2CF0
+ff7rebirth_.exe+3F1DD34: 45 33 FF           - xor r15d,r15d
+ff7rebirth_.exe+3F1DD37: 48 85 C0           - test rax,rax
+ff7rebirth_.exe+3F1DD3A: 0F 84 C9 00 00 00  - je ff7rebirth_.exe+3F1DE09
+ff7rebirth_.exe+3F1DD40: 8B 48 0C           - mov ecx,[rax+0C]
+ff7rebirth_.exe+3F1DD43: 48 8D 58 04        - lea rbx,[rax+04]
+// ---------- INJECTING HERE ----------
+ff7rebirth_.exe+3F1DD47: 41 2B CE           - sub ecx,r14d
+// ---------- DONE INJECTING  ----------
+ff7rebirth_.exe+3F1DD4A: 4C 89 7D B7        - mov [rbp-49],r15
+ff7rebirth_.exe+3F1DD4E: 48 8B D3           - mov rdx,rbx
+ff7rebirth_.exe+3F1DD51: 4C 89 7D BF        - mov [rbp-41],r15
+ff7rebirth_.exe+3F1DD55: 41 0F 48 CF        - cmovs ecx,r15d
+ff7rebirth_.exe+3F1DD59: 41 8B F7           - mov esi,r15d
+ff7rebirth_.exe+3F1DD5C: 89 48 0C           - mov [rax+0C],ecx
+ff7rebirth_.exe+3F1DD5F: 45 8B D7           - mov r10d,r15d
+ff7rebirth_.exe+3F1DD62: 48 8D 4D B7        - lea rcx,[rbp-49]
+ff7rebirth_.exe+3F1DD66: E8 45 2C BD FC     - call ff7rebirth_.exe+AF09B0
+ff7rebirth_.exe+3F1DD6B: 83 F8 FF           - cmp eax,-01
+}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>12</ID>
+      <Description>"ap"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : FINAL FANTASY VII REBIRTH
+  Version: 
+  Date   : 2025-02-17
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"ff7rebirth_.exe"+1038096)
+define(bytes,89 8B E4 00 00 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"ff7rebirth_.exe"+1038096)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  add ecx,ffff
+  mov [rbx+000000E4],ecx
+  jmp return
+
+address:
+  jmp newmem
+  nop
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // mov [rbx+000000E4],ecx
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: ff7rebirth_.exe+1038096
+
+ff7rebirth_.exe+103806B: 48 8B 81 20 01 00 00  - mov rax,[rcx+00000120]
+ff7rebirth_.exe+1038072: 33 FF                 - xor edi,edi
+ff7rebirth_.exe+1038074: 48 8B D9              - mov rbx,rcx
+ff7rebirth_.exe+1038077: 48 85 C0              - test rax,rax
+ff7rebirth_.exe+103807A: 0F 84 18 01 00 00     - je ff7rebirth_.exe+1038198
+ff7rebirth_.exe+1038080: 85 D2                 - test edx,edx
+ff7rebirth_.exe+1038082: 0F 89 8D 00 00 00     - jns ff7rebirth_.exe+1038115
+ff7rebirth_.exe+1038088: 8B CF                 - mov ecx,edi
+ff7rebirth_.exe+103808A: 44 8B BB E8 00 00 00  - mov r15d,[rbx+000000E8]
+ff7rebirth_.exe+1038091: BE 01 00 00 00        - mov esi,00000001
+// ---------- INJECTING HERE ----------
+ff7rebirth_.exe+1038096: 89 8B E4 00 00 00     - mov [rbx+000000E4],ecx
+// ---------- DONE INJECTING  ----------
+ff7rebirth_.exe+103809C: 8A 88 24 01 00 00     - mov cl,[rax+00000124]
+ff7rebirth_.exe+10380A2: 84 C9                 - test cl,cl
+ff7rebirth_.exe+10380A4: 75 7E                 - jne ff7rebirth_.exe+1038124
+ff7rebirth_.exe+10380A6: 40 38 B0 21 01 00 00  - cmp [rax+00000121],sil
+ff7rebirth_.exe+10380AD: 76 38                 - jna ff7rebirth_.exe+10380E7
+ff7rebirth_.exe+10380AF: 83 FF 04              - cmp edi,04
+ff7rebirth_.exe+10380B2: 7D 33                 - jnl ff7rebirth_.exe+10380E7
+ff7rebirth_.exe+10380B4: 48 8D 8B 18 01 00 00  - lea rcx,[rbx+00000118]
+ff7rebirth_.exe+10380BB: 8B D7                 - mov edx,edi
+ff7rebirth_.exe+10380BD: E8 DE CA 4E 00        - call ff7rebirth_.exe+1524BA0
+}
+</AssemblerScript>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+</CheatTable>

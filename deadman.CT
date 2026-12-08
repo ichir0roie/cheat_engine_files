@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="46">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>1</ID>
+      <Description>"Auto Assemble script"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : SevGame-Win64-Shipping.exe
+  Version: 
+  Date   : 2026-02-20
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"SevGame-Win64-Shipping.exe"+572456E)
+define(bytes,41 FF 8E 0C 26 00 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"SevGame-Win64-Shipping.exe"+572456E)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //dec [r14+0000260C]
+  jmp return
+
+address:
+  jmp newmem
+  nop 2
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // dec [r14+0000260C]
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: "SevGame-Win64-Shipping.exe"+572456E
+
+"SevGame-Win64-Shipping.exe"+5724523: 44 0F 28 8C 24 50 03 00 00  - movaps xmm9,[rsp+00000350]
+"SevGame-Win64-Shipping.exe"+572452C: 44 0F 28 84 24 60 03 00 00  - movaps xmm8,[rsp+00000360]
+"SevGame-Win64-Shipping.exe"+5724535: 0F 28 BC 24 70 03 00 00     - movaps xmm7,[rsp+00000370]
+"SevGame-Win64-Shipping.exe"+572453D: 0F 28 B4 24 80 03 00 00     - movaps xmm6,[rsp+00000380]
+"SevGame-Win64-Shipping.exe"+5724545: 4C 8B BC 24 90 03 00 00     - mov r15,[rsp+00000390]
+"SevGame-Win64-Shipping.exe"+572454D: 4C 8B AC 24 98 03 00 00     - mov r13,[rsp+00000398]
+"SevGame-Win64-Shipping.exe"+5724555: 48 8B BC 24 D0 03 00 00     - mov rdi,[rsp+000003D0]
+"SevGame-Win64-Shipping.exe"+572455D: 48 8B B4 24 C8 03 00 00     - mov rsi,[rsp+000003C8]
+"SevGame-Win64-Shipping.exe"+5724565: 45 38 A6 03 26 00 00        - cmp [r14+00002603],r12b
+"SevGame-Win64-Shipping.exe"+572456C: 75 07                       - jne "SevGame-Win64-Shipping.exe"+5724575
+// ---------- INJECTING HERE ----------
+"SevGame-Win64-Shipping.exe"+572456E: 41 FF 8E 0C 26 00 00        - dec [r14+0000260C]
+// ---------- DONE INJECTING  ----------
+"SevGame-Win64-Shipping.exe"+5724575: 49 8B CE                    - mov rcx,r14
+"SevGame-Win64-Shipping.exe"+5724578: E8 43 4B 02 00              - call "SevGame-Win64-Shipping.exe"+57490C0
+"SevGame-Win64-Shipping.exe"+572457D: 48 85 C0                    - test rax,rax
+"SevGame-Win64-Shipping.exe"+5724580: 74 0F                       - je "SevGame-Win64-Shipping.exe"+5724591
+"SevGame-Win64-Shipping.exe"+5724582: 49 8B CE                    - mov rcx,r14
+"SevGame-Win64-Shipping.exe"+5724585: E8 36 4B 02 00              - call "SevGame-Win64-Shipping.exe"+57490C0
+"SevGame-Win64-Shipping.exe"+572458A: 4C 8B A0 C8 03 00 00        - mov r12,[rax+000003C8]
+"SevGame-Win64-Shipping.exe"+5724591: 49 8B CC                    - mov rcx,r12
+"SevGame-Win64-Shipping.exe"+5724594: E8 B7 0A 2E 00              - call "SevGame-Win64-Shipping.exe"+5A05050
+"SevGame-Win64-Shipping.exe"+5724599: 4C 8B A4 24 D8 03 00 00     - mov r12,[rsp+000003D8]
+}
+</AssemblerScript>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+</CheatTable>

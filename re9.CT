@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="46">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>7</ID>
+      <Description>"255"</Description>
+      <LastState/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : re9.exe
+  Version:
+  Date   : 2026-05-14
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"re9.exe"+57C0C4)
+define(bytes,89 42 20 C3 CC)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"re9.exe"+57C0C4)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  cmp eax,0
+  jge short @f
+  xor eax,eax
+@@:
+  mov [rdx+20],fff
+  ret
+  int 3
+  jmp return
+
+address:
+  jmp newmem
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // mov [rdx+20],eax
+  // ret
+  // int 3
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: re9.exe+57C0C4
+
+re9.exe+57C0AC: CC              - int 3
+re9.exe+57C0AD: CC              - int 3
+re9.exe+57C0AE: CC              - int 3
+re9.exe+57C0AF: CC              - int 3
+re9.exe+57C0B0: 48 8B 41 50     - mov rax,[rcx+50]
+re9.exe+57C0B4: 48 83 78 18 00  - cmp qword ptr [rax+18],00
+re9.exe+57C0B9: 75 0C           - jne re9.exe+57C0C7
+re9.exe+57C0BB: 31 C0           - xor eax,eax
+re9.exe+57C0BD: 45 85 C0        - test r8d,r8d
+re9.exe+57C0C0: 41 0F 4F C0     - cmovg eax,r8d
+// ---------- INJECTING HERE ----------
+re9.exe+57C0C4: 89 42 20        - mov [rdx+20],eax
+// ---------- DONE INJECTING  ----------
+re9.exe+57C0C7: C3              - ret
+re9.exe+57C0C8: CC              - int 3
+re9.exe+57C0C9: CC              - int 3
+re9.exe+57C0CA: CC              - int 3
+re9.exe+57C0CB: CC              - int 3
+re9.exe+57C0CC: CC              - int 3
+re9.exe+57C0CD: CC              - int 3
+re9.exe+57C0CE: CC              - int 3
+re9.exe+57C0CF: CC              - int 3
+re9.exe+57C0D0: 56              - push rsi
+}
+</AssemblerScript>
+      <Hotkeys>
+        <Hotkey>
+          <Action>Toggle Activation</Action>
+          <Keys>
+            <Key>72</Key>
+          </Keys>
+          <ID>0</ID>
+        </Hotkey>
+      </Hotkeys>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>6</ID>
+      <Description>"no decrease"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : re9.exe
+  Version:
+  Date   : 2026-05-14
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"re9.exe"+57C0C4)
+define(bytes,89 42 20 C3 CC)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"re9.exe"+57C0C4)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  cmp eax,0
+  jge short @f
+  xor eax,eax
+@@:
+  //mov [rdx+20],eax
+  add [rdx+20],1
+  ret
+  int 3
+  jmp return
+
+address:
+  jmp newmem
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // mov [rdx+20],eax
+  // ret
+  // int 3
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: re9.exe+57C0C4
+
+re9.exe+57C0AC: CC              - int 3
+re9.exe+57C0AD: CC              - int 3
+re9.exe+57C0AE: CC              - int 3
+re9.exe+57C0AF: CC              - int 3
+re9.exe+57C0B0: 48 8B 41 50     - mov rax,[rcx+50]
+re9.exe+57C0B4: 48 83 78 18 00  - cmp qword ptr [rax+18],00
+re9.exe+57C0B9: 75 0C           - jne re9.exe+57C0C7
+re9.exe+57C0BB: 31 C0           - xor eax,eax
+re9.exe+57C0BD: 45 85 C0        - test r8d,r8d
+re9.exe+57C0C0: 41 0F 4F C0     - cmovg eax,r8d
+// ---------- INJECTING HERE ----------
+re9.exe+57C0C4: 89 42 20        - mov [rdx+20],eax
+// ---------- DONE INJECTING  ----------
+re9.exe+57C0C7: C3              - ret
+re9.exe+57C0C8: CC              - int 3
+re9.exe+57C0C9: CC              - int 3
+re9.exe+57C0CA: CC              - int 3
+re9.exe+57C0CB: CC              - int 3
+re9.exe+57C0CC: CC              - int 3
+re9.exe+57C0CD: CC              - int 3
+re9.exe+57C0CE: CC              - int 3
+re9.exe+57C0CF: CC              - int 3
+re9.exe+57C0D0: 56              - push rsi
+}
+</AssemblerScript>
+      <Hotkeys>
+        <Hotkey>
+          <Action>Toggle Activation</Action>
+          <Keys>
+            <Key>71</Key>
+          </Keys>
+          <ID>0</ID>
+        </Hotkey>
+      </Hotkeys>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+</CheatTable>

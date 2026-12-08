@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="46">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>5</ID>
+      <Description>"money"</Description>
+      <LastState Activated="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Game   : ELDEN RING NIGHTREIGN
+  Version: 
+  Date   : 2025-06-07
+  Author : ichir
+
+  This script does blah blah blah
+}
+
+define(address,"start_protected_game.exe"+204E43)
+define(bytes,41 89 92 D0 00 00 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"start_protected_game.exe"+204E43)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //mov [r10+000000D0],edx
+  mov [r10+000000D0],ffffff
+  jmp return
+
+address:
+  jmp newmem
+  nop 2
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // mov [r10+000000D0],edx
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: start_protected_game.exe+204E43
+
+start_protected_game.exe+204E20: 44 8B 81 D0 00 00 00  - mov r8d,[rcx+000000D0]
+start_protected_game.exe+204E27: 4C 8B D1              - mov r10,rcx
+start_protected_game.exe+204E2A: B9 FF C9 9A 3B        - mov ecx,3B9AC9FF
+start_protected_game.exe+204E2F: 41 8D 04 10           - lea eax,[r8+rdx]
+start_protected_game.exe+204E33: 3B C1                 - cmp eax,ecx
+start_protected_game.exe+204E35: 0F 4F C1              - cmovg eax,ecx
+start_protected_game.exe+204E38: 45 33 C9              - xor r9d,r9d
+start_protected_game.exe+204E3B: 85 C0                 - test eax,eax
+start_protected_game.exe+204E3D: 41 8B D1              - mov edx,r9d
+start_protected_game.exe+204E40: 0F 49 D0              - cmovns edx,eax
+// ---------- INJECTING HERE ----------
+start_protected_game.exe+204E43: 41 89 92 D0 00 00 00  - mov [r10+000000D0],edx
+// ---------- DONE INJECTING  ----------
+start_protected_game.exe+204E4A: 41 2B D0              - sub edx,r8d
+start_protected_game.exe+204E4D: 85 D2                 - test edx,edx
+start_protected_game.exe+204E4F: 7E 27                 - jle start_protected_game.exe+204E78
+start_protected_game.exe+204E51: 41 8B 8A 98 01 00 00  - mov ecx,[r10+00000198]
+start_protected_game.exe+204E58: 48 63 C2              - movsxd  rax,edx
+start_protected_game.exe+204E5B: 48 03 C8              - add rcx,rax
+start_protected_game.exe+204E5E: B8 FF FF FF FF        - mov eax,FFFFFFFF
+start_protected_game.exe+204E63: 48 3B C8              - cmp rcx,rax
+start_protected_game.exe+204E66: 48 0F 4F C8           - cmovg rcx,rax
+start_protected_game.exe+204E6A: 48 85 C9              - test rcx,rcx
+}
+</AssemblerScript>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+  <Comments>Info about this table:
+</Comments>
+</CheatTable>
